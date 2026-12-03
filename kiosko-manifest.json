@@ -9,7 +9,7 @@
     "zh-Hans": "你的服务",
     "zh-Hant": "你的服務"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Your websites and services on the panel: up or down and since when, the time to answer, the day’s uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. Quiet while all is well; a service down or a certificate near its end takes the screen.",
     "es": "Tus webs y servicios en el panel: si funcionan o están caídos y desde cuándo, cuánto tardan en responder, la disponibilidad del día y cuánto le queda a cada certificado. Comprobados desde este equipo (HTTP, TCP, TLS), o leídos de una página de estado de Uptime Kuma o de Gatus. Callado mientras todo va bien; un servicio caído o un certificado a punto de caducar ocupan la pantalla.",
@@ -277,6 +277,7 @@
           }
         }
       },
+      "screenshot": "docs/list.png",
       "animated": false,
       "urgent": true
     },
@@ -354,6 +355,7 @@
           }
         }
       },
+      "screenshot": "docs/service.png",
       "animated": false,
       "urgent": true
     },
@@ -442,6 +444,7 @@
           }
         }
       },
+      "screenshot": "docs/summary.png",
       "animated": false,
       "urgent": true
     }
