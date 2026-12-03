@@ -1,0 +1,23 @@
+# Gatus checking the same web server (scripts/e2e.sh), so the plugin can read its API.
+endpoints:
+  - name: Website
+    group: web
+    url: http://web:8080/health
+    interval: 10s
+    conditions: ["[STATUS] == 200", "[BODY].status == healthy"]
+  - name: Maintenance page
+    group: web
+    url: http://web:8080/down
+    interval: 10s
+    conditions: ["[STATUS] == 200"]
+  - name: TLS site
+    group: certs
+    url: https://web:8443/
+    interval: 10s
+    client: { insecure: true }
+    conditions: ["[STATUS] == 200", "[CERTIFICATE_EXPIRATION] > 48h"]
+  - name: Slow API
+    group: web
+    url: http://slow:8090/
+    interval: 10s
+    conditions: ["[STATUS] == 200", "[RESPONSE_TIME] < 1000"]

@@ -1,0 +1,3038 @@
+[
+  {
+    "name": "TLS site",
+    "group": "certs",
+    "key": "certs_tls-site",
+    "results": [
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 5912115,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:16.660824001Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 608420,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:26.661661266Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 553032,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:36.661824018Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 500045,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:46.662078387Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 508410,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:56.662394112Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 472468,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:06.661638254Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 580206,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:16.66235743Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 597014,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:26.662138126Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 751279,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:36.662313204Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 522516,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:46.661952087Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 643742,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:56.662035187Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 471847,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:06.662503656Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 546370,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:16.662213748Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 555857,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:26.662369304Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 580541,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:36.661719238Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 487731,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:46.661938976Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 516961,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:56.661963358Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 460875,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:06.661935938Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 485763,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:16.662506545Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 551521,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:26.662396863Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 506427,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:36.662490733Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 762294,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:46.661946147Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 694295,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:56.662143316Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 661527,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:06.661846405Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 719060,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:16.661871029Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 607213,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:26.661897263Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 605637,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:36.662380907Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 448812,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:46.662209956Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 600796,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:56.661660986Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 547563,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:06.662076464Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 514756,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:16.662211673Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 455866,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:26.66201017Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 567265,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:36.661715729Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 462377,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:46.662155074Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 601344,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:56.662544Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 558029,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:06.6620812Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 800549,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:16.66215995Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 473754,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:26.662316365Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 450267,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:36.662254058Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 449650,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:46.661645475Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 535350,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:56.662310458Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 551130,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:06.662245994Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 624359,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:16.662417642Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 600296,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:26.662296306Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 591985,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:36.661689487Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 505494,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:46.662246297Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 609948,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[CERTIFICATE_EXPIRATION] > 48h",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:56.662106837Z"
+      }
+    ]
+  },
+  {
+    "name": "Maintenance page",
+    "group": "web",
+    "key": "web_maintenance-page",
+    "results": [
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 1277045,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:16.433334587Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 632827,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:26.434680837Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 493303,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:36.434839909Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 374906,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:46.434151495Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 425133,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:56.434370924Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 341533,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:06.43464977Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 498850,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:16.434263716Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 499742,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:26.434091808Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 412304,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:36.434964974Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 543477,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:46.43492525Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 716166,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:56.43487539Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 540259,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:06.434240284Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 454449,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:16.434111552Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 550062,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:26.434283692Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 447470,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:36.434675789Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 439911,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:46.434994678Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 481934,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:56.433961509Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 397374,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:06.434961262Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 338715,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:16.434521898Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 464150,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:26.434329909Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 524886,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:36.434441288Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 529459,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:46.43468618Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 554075,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:56.43489715Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 518147,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:06.434669788Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 731394,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:16.434314943Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 446102,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:26.434893624Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 339729,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:36.434395127Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 443221,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:46.43451198Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 420844,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:56.434600978Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 535676,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:06.434052953Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 406998,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:16.434224588Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 343592,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:26.434157609Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 448362,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:36.434652486Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 420936,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:46.434104599Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 562573,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:56.434356047Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 430688,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:06.434002914Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 440270,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:16.434504844Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 397907,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:26.434269456Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 335488,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:36.434436135Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 459682,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:46.434797259Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 470489,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:56.434226713Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 481675,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:06.434262034Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 542580,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:16.434211853Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 304513,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:26.434211917Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 589126,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:36.434665673Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 467734,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:46.434159588Z"
+      },
+      {
+        "status": 503,
+        "hostname": "web",
+        "duration": 390405,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] (503) == 200",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:56.434073598Z"
+      }
+    ]
+  },
+  {
+    "name": "Slow API",
+    "group": "web",
+    "key": "web_slow-api",
+    "results": [
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2527362264,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2527) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:19.404838065Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504535639,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:31.911300206Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504923331,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:41.910841066Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504564128,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:47:51.910384553Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2505116931,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2505) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:01.910954962Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504702035,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:11.91028034Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2505055630,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2505) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:21.910132642Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504681475,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:31.910480437Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2505482794,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2505) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:41.911332691Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2505150404,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2505) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:48:51.910895699Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2502516409,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2502) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:01.908240947Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504281116,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:11.910220612Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504241149,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:21.910084203Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504338631,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:31.910268013Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504499113,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:41.91036264Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2502243121,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2502) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:49:51.908100657Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504365461,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:01.910164463Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504653154,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:11.910433083Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504342298,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:21.910163091Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504679665,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:31.91038763Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504616425,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:41.91037376Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504885844,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:50:51.910748438Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504781039,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:01.910555146Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504233815,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:11.910301958Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504897598,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:21.910830172Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504303512,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:31.910091617Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504441597,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:41.910918746Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504372639,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:51:51.910206829Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503433435,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:01.909139195Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504306089,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:11.91015421Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504426952,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:21.910149196Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504317905,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:31.910106388Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504526431,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:41.910308429Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503358656,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:52:51.909084351Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503456979,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:01.909164938Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503437151,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:11.909123331Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504398871,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:21.910135098Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504504998,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:31.910235394Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504332689,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:41.909515397Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504418130,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:53:51.910295985Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503853083,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:01.909126975Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504794966,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:11.91061846Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504290924,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:21.910108568Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504622228,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:31.910518012Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503864195,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:41.909108644Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2503343567,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2503) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:54:51.909099036Z"
+      },
+      {
+        "status": 200,
+        "hostname": "slow",
+        "duration": 2504714264,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[RESPONSE_TIME] (2504) < 1000",
+            "success": false
+          }
+        ],
+        "success": false,
+        "timestamp": "2026-12-02T22:55:01.911213053Z"
+      }
+    ]
+  },
+  {
+    "name": "Website",
+    "group": "web",
+    "key": "web_website",
+    "results": [
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 3670686,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:16.213662865Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 438457,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:26.214553111Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 510759,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:36.215040277Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 404878,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:46.214491716Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 451323,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:47:56.214447Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 364406,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:06.214764102Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 369917,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:16.214319751Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 416413,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:26.215336624Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 549539,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:36.21498967Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 637399,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:46.214975402Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 610801,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:48:56.214786084Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 485908,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:06.215224561Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 552326,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:16.214942563Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 468326,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:26.215337607Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 399550,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:36.21488265Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 413158,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:46.215088431Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 470708,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:49:56.21524388Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 402875,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:06.214931763Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 384005,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:16.214723094Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 585440,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:26.21539454Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 392050,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:36.214698558Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 366638,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:46.214690959Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 454209,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:50:56.214893887Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 518512,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:06.214539778Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 475354,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:16.214860964Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 528233,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:26.215093872Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 480201,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:36.214719169Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 332678,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:46.214627039Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 446299,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:51:56.21476342Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 339520,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:06.214176796Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 418632,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:16.214623814Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 466018,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:26.214415843Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 553614,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:36.214716445Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 452991,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:46.215243632Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 472267,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:52:56.215337225Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 392019,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:06.215178247Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 459651,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:16.214708077Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 481481,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:26.215381719Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 433149,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:36.214633584Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 458384,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:46.21487502Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 455060,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:53:56.214439397Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 397388,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:06.214327816Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 688052,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:16.215209363Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 515740,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:26.214427516Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 409015,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:36.21469937Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 488540,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:46.215334093Z"
+      },
+      {
+        "status": 200,
+        "hostname": "web",
+        "duration": 394995,
+        "conditionResults": [
+          {
+            "condition": "[STATUS] == 200",
+            "success": true
+          },
+          {
+            "condition": "[BODY].status == healthy",
+            "success": true
+          }
+        ],
+        "success": true,
+        "timestamp": "2026-12-02T22:54:56.214287737Z"
+      }
+    ]
+  }
+]
