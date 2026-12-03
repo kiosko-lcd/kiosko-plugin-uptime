@@ -1,0 +1,854 @@
+{
+  "manifest": 1,
+  "id": "uptime",
+  "package": "kiosko-plugin-uptime",
+  "name": {
+    "en": "Your services",
+    "es": "Tus servicios",
+    "de": "Deine Dienste",
+    "zh-Hans": "你的服务",
+    "zh-Hant": "你的服務"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Your websites and services on the panel: up or down and since when, the time to answer, the day’s uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. Quiet while all is well; a service down or a certificate near its end takes the screen.",
+    "es": "Tus webs y servicios en el panel: si funcionan o están caídos y desde cuándo, cuánto tardan en responder, la disponibilidad del día y cuánto le queda a cada certificado. Comprobados desde este equipo (HTTP, TCP, TLS), o leídos de una página de estado de Uptime Kuma o de Gatus. Callado mientras todo va bien; un servicio caído o un certificado a punto de caducar ocupan la pantalla.",
+    "de": "Deine Websites und Dienste auf dem Panel: erreichbar oder ausgefallen und seit wann, die Antwortzeit, die Verfügbarkeit des Tages und wie lange jedes Zertifikat noch gilt. Von diesem Rechner geprüft (HTTP, TCP, TLS) oder von einer Uptime-Kuma-Statusseite bzw. Gatus gelesen. Ruhig, solange alles läuft; ein ausgefallener Dienst oder ein bald ablaufendes Zertifikat übernimmt den Bildschirm.",
+    "zh-Hans": "在副屏上查看你的网站和服务：是否正常、从何时开始、响应时间、当天在线率以及每个证书的剩余天数。从本机检查（HTTP、TCP、TLS），或读取 Uptime Kuma 状态页或 Gatus。一切正常时保持安静；服务宕机或证书即将到期时占据屏幕。",
+    "zh-Hant": "在面板上查看你的網站和服務：是否正常、從何時開始、回應時間、當天上線率以及每個憑證的剩餘天數。從本機檢查（HTTP、TCP、TLS），或讀取 Uptime Kuma 狀態頁或 Gatus。一切正常時保持安靜；服務停擺或憑證即將到期時佔據螢幕。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-uptime#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-uptime",
+  "icon": "activity",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "dev"
+  ],
+  "tags": [
+    "uptime",
+    "monitoring",
+    "status",
+    "http",
+    "tls",
+    "certificates",
+    "homelab",
+    "latency"
+  ],
+  "permissions": {
+    "network": [
+      "user"
+    ],
+    "files": [
+      "user"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "uptime/services: checks[].target",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "uptime/services: kuma",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "uptime/services: gatus",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "uptime/services: ca",
+      "risk": [
+        "path"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "uptime/list",
+      "name": {
+        "en": "Services",
+        "es": "Servicios",
+        "de": "Dienste",
+        "zh-Hans": "服务列表",
+        "zh-Hant": "服務列表"
+      },
+      "description": {
+        "en": "Your services, problems first: up or down and for how long, why it failed, the time to answer, and the certificate when it nears its end.",
+        "es": "Tus servicios, primero los que tienen problemas: si funcionan o están caídos y desde cuándo, por qué fallan, cuánto tardan en responder y el certificado cuando se acerca su fin.",
+        "de": "Deine Dienste, Probleme zuerst: erreichbar oder ausgefallen und seit wann, warum es fehlschlägt, die Antwortzeit und das Zertifikat, wenn es bald abläuft.",
+        "zh-Hans": "你的服务，有问题的排在前面：是否正常、宕机多久、失败原因、响应时间，以及即将到期的证书。",
+        "zh-Hant": "你的服務，有問題的排在前面：是否正常、停擺多久、失敗原因、回應時間，以及即將到期的憑證。"
+      },
+      "icon": "activity",
+      "category": "dev",
+      "tags": [
+        "uptime",
+        "monitoring",
+        "status",
+        "http",
+        "tls",
+        "certificates",
+        "homelab"
+      ],
+      "size": {
+        "min": {
+          "w": 220,
+          "h": 60
+        },
+        "preferred": {
+          "w": 560,
+          "h": 300
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "uptime/services"
+      ],
+      "options": {
+        "default": {
+          "services": [],
+          "onlyProblems": false,
+          "rows": 0,
+          "layout": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "services": {
+            "title": "Services",
+            "description": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Services",
+                "es": "Servicios",
+                "de": "Dienste",
+                "zh-Hans": "服务",
+                "zh-Hant": "服務"
+              },
+              "help": {
+                "en": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+                "es": "Vacío: todos. Nombres o patrones separados por comas: * vale por cualquier cosa y un ! delante excluye (web, acme/*, !*-old).",
+                "de": "Leer: alle. Namen oder Muster, durch Kommas getrennt: * steht für alles, ein ! davor schließt aus (web, acme/*, !*-old).",
+                "zh-Hant": "留空：全部。填入名稱或模式，以逗號分隔：* 代表任意字元，開頭加 ! 則排除（web, acme/*, !*-old）。",
+                "zh-Hans": "留空：全部。填写名称或模式，用逗号分隔：* 匹配任意内容，开头加 ! 表示排除（web, acme/*, !*-old）。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "uptime/services",
+                "list": "services"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "uptime/services",
+                  "list": "services"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "onlyProblems": {
+            "title": "Only the ones with a problem",
+            "description": "Down, failing, slow, or with a certificate near its end. While there are none, the widget passes its turn.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only the ones with a problem",
+                "es": "Solo los que tienen algún problema",
+                "de": "Nur die mit einem Problem",
+                "zh-Hans": "只显示有问题的",
+                "zh-Hant": "只顯示有問題的"
+              },
+              "help": {
+                "en": "Down, failing, slow, or with a certificate near its end. While there are none, the widget passes its turn.",
+                "es": "Caídos, fallando, lentos, o con el certificado a punto de caducar. Mientras no haya, el widget cede su turno.",
+                "de": "Ausgefallen, fehlerhaft, langsam oder mit bald ablaufendem Zertifikat. Solange es keine gibt, gibt das Widget seinen Platz ab.",
+                "zh-Hans": "宕机、异常、缓慢或证书即将到期。没有时，此小组件让出位置。",
+                "zh-Hant": "停擺、異常、緩慢或憑證即將到期。沒有時，此小工具讓出位置。"
+              }
+            },
+            "type": "boolean"
+          },
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          }
+        }
+      },
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "uptime/service",
+      "name": {
+        "en": "One service",
+        "es": "Un servicio",
+        "de": "Ein Dienst",
+        "zh-Hans": "单个服务",
+        "zh-Hant": "單一服務"
+      },
+      "description": {
+        "en": "One service in big: up or down, its time to answer now and over the last hour, the day’s uptime and its certificate.",
+        "es": "Un servicio en grande: si funciona o está caído, cuánto tarda en responder ahora y en la última hora, la disponibilidad del día y su certificado.",
+        "de": "Ein Dienst groß: erreichbar oder ausgefallen, die Antwortzeit jetzt und in der letzten Stunde, die Verfügbarkeit des Tages und sein Zertifikat.",
+        "zh-Hans": "大字显示单个服务：是否正常、当前及最近一小时的响应时间、当天在线率和证书。",
+        "zh-Hant": "大字顯示單一服務：是否正常、目前及最近一小時的回應時間、當天上線率和憑證。"
+      },
+      "icon": "gauge",
+      "category": "dev",
+      "tags": [
+        "uptime",
+        "monitoring",
+        "latency",
+        "http",
+        "tls"
+      ],
+      "size": {
+        "min": {
+          "w": 180,
+          "h": 90
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "uptime/services"
+      ],
+      "options": {
+        "default": {
+          "service": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "service": {
+            "title": "Service",
+            "description": "Its name, as in the list. Empty: the one that most needs a look.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Service",
+                "es": "Servicio",
+                "de": "Dienst",
+                "zh-Hans": "服务",
+                "zh-Hant": "服務"
+              },
+              "help": {
+                "en": "Its name, as in the list. Empty: the one that most needs a look.",
+                "es": "Su nombre, como en la lista. Vacío: el que más necesite atención.",
+                "de": "Sein Name wie in der Liste. Leer: der, der am meisten Aufmerksamkeit braucht.",
+                "zh-Hans": "列表中的名称。留空：最需要关注的那个。",
+                "zh-Hant": "清單中的名稱。留空：最需要注意的那個。"
+              },
+              "choices": {
+                "source": "uptime/services",
+                "list": "services"
+              }
+            },
+            "type": "string"
+          }
+        }
+      },
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "uptime/summary",
+      "name": {
+        "en": "All good?",
+        "es": "¿Todo bien?",
+        "de": "Alles gut?",
+        "zh-Hans": "一切正常？",
+        "zh-Hant": "一切正常？"
+      },
+      "description": {
+        "en": "All your services at a glance: a quiet tick while every one is up; when something isn’t, how many and which, in red.",
+        "es": "Todos tus servicios de un vistazo: una marca tranquila mientras todos funcionan; cuando algo falla, cuántos y cuáles, en rojo.",
+        "de": "Alle Dienste auf einen Blick: ein ruhiges Häkchen, solange alle erreichbar sind; wenn etwas nicht geht, wie viele und welche, in Rot.",
+        "zh-Hans": "一眼看清所有服务：全部正常时只显示一个安静的勾；有问题时用红色显示数量和名称。",
+        "zh-Hant": "一眼看清所有服務：全部正常時只顯示一個安靜的勾；有問題時用紅色顯示數量和名稱。"
+      },
+      "icon": "circle-check",
+      "category": "dev",
+      "tags": [
+        "uptime",
+        "monitoring",
+        "status"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 50
+        },
+        "preferred": {
+          "w": 420,
+          "h": 160
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "uptime/services"
+      ],
+      "options": {
+        "default": {
+          "services": []
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "services": {
+            "title": "Services",
+            "description": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Services",
+                "es": "Servicios",
+                "de": "Dienste",
+                "zh-Hans": "服务",
+                "zh-Hant": "服務"
+              },
+              "help": {
+                "en": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+                "es": "Vacío: todos. Nombres o patrones separados por comas: * vale por cualquier cosa y un ! delante excluye (web, acme/*, !*-old).",
+                "de": "Leer: alle. Namen oder Muster, durch Kommas getrennt: * steht für alles, ein ! davor schließt aus (web, acme/*, !*-old).",
+                "zh-Hant": "留空：全部。填入名稱或模式，以逗號分隔：* 代表任意字元，開頭加 ! 則排除（web, acme/*, !*-old）。",
+                "zh-Hans": "留空：全部。填写名称或模式，用逗号分隔：* 匹配任意内容，开头加 ! 表示排除（web, acme/*, !*-old）。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "uptime/services",
+                "list": "services"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "uptime/services",
+                  "list": "services"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          }
+        }
+      },
+      "animated": false,
+      "urgent": true
+    }
+  ],
+  "sources": [
+    {
+      "type": "uptime/services",
+      "name": {
+        "en": "Services",
+        "es": "Servicios",
+        "de": "Dienste",
+        "zh-Hans": "服务",
+        "zh-Hant": "服務"
+      },
+      "description": {
+        "en": "Your websites and services, checked from this machine (HTTP, TCP, TLS certificates), or read from Uptime Kuma or Gatus.",
+        "es": "Tus webs y servicios, comprobados desde este equipo (HTTP, TCP, certificados TLS), o leídos de Uptime Kuma o Gatus.",
+        "de": "Deine Websites und Dienste, von diesem Rechner geprüft (HTTP, TCP, TLS-Zertifikate) oder aus Uptime Kuma bzw. Gatus gelesen.",
+        "zh-Hans": "你的网站和服务：从本机检查（HTTP、TCP、TLS 证书），或从 Uptime Kuma、Gatus 读取。",
+        "zh-Hant": "你的網站和服務：從本機檢查（HTTP、TCP、TLS 憑證），或從 Uptime Kuma、Gatus 讀取。"
+      },
+      "polled": true,
+      "intervalMs": 60000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "checks": [],
+          "kuma": "",
+          "gatus": "",
+          "ca": "",
+          "downAfter": 2,
+          "latencyWarnMs": 800,
+          "latencyAlertMs": 2000,
+          "certWarnDays": 21,
+          "certAlertDays": 7
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "checks": {
+            "title": "Checks",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Checks",
+                "es": "Comprobaciones",
+                "de": "Prüfungen",
+                "zh-Hans": "检查项",
+                "zh-Hant": "檢查項目"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": {
+                "name": "",
+                "target": "",
+                "expect": "",
+                "statuses": "200-399",
+                "ignoreCertificate": false
+              },
+              "x-ui": {},
+              "type": "object",
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "description": "As the panel says it. Empty: the address.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Name",
+                      "es": "Nombre",
+                      "de": "Name",
+                      "zh-Hans": "名称",
+                      "zh-Hant": "名稱"
+                    },
+                    "help": {
+                      "en": "As the panel says it. Empty: the address.",
+                      "es": "Como lo dice el panel. Vacío: la dirección.",
+                      "de": "Wie das Panel es nennt. Leer: die Adresse.",
+                      "zh-Hans": "在副屏上显示的名称。留空：使用地址。",
+                      "zh-Hant": "在面板上顯示的名稱。留空：使用位址。"
+                    },
+                    "placeholder": "Website"
+                  },
+                  "type": "string"
+                },
+                "target": {
+                  "title": "Address",
+                  "description": "A web address (https://…, its certificate is checked too), host:port for any TCP service (db.lan:5432), or tls://host:port for a certificate alone (tls://mail.example.com:993). A bare name is its https://.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Address",
+                      "es": "Dirección",
+                      "de": "Adresse",
+                      "zh-Hans": "地址",
+                      "zh-Hant": "位址"
+                    },
+                    "help": {
+                      "en": "A web address (https://…, its certificate is checked too), host:port for any TCP service (db.lan:5432), or tls://host:port for a certificate alone (tls://mail.example.com:993). A bare name is its https://.",
+                      "es": "Una dirección web (https://…, también se comprueba su certificado), host:puerto para cualquier servicio TCP (db.lan:5432), o tls://host:puerto solo para un certificado (tls://mail.example.com:993). Un nombre sin más es su https://.",
+                      "de": "Eine Webadresse (https://…, ihr Zertifikat wird mitgeprüft), host:port für jeden TCP-Dienst (db.lan:5432) oder tls://host:port nur für ein Zertifikat (tls://mail.example.com:993). Ein bloßer Name wird zu https://.",
+                      "zh-Hans": "网址（https://…，也会检查其证书）、任意 TCP 服务的 主机:端口（db.lan:5432），或仅检查证书的 tls://主机:端口（tls://mail.example.com:993）。只写域名时按 https:// 处理。",
+                      "zh-Hant": "網址（https://…，也會檢查其憑證）、任何 TCP 服務的 主機:連接埠（db.lan:5432），或只檢查憑證的 tls://主機:連接埠（tls://mail.example.com:993）。只寫網域時按 https:// 處理。"
+                    },
+                    "placeholder": "https://example.com/health"
+                  },
+                  "x-risk": "network",
+                  "type": "string"
+                },
+                "expect": {
+                  "title": "Text it must contain",
+                  "description": "Web addresses only: the page must have this text, or it counts as failing.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Text it must contain",
+                      "es": "Texto que debe contener",
+                      "de": "Text, der enthalten sein muss",
+                      "zh-Hans": "必须包含的文字",
+                      "zh-Hant": "必須包含的文字"
+                    },
+                    "help": {
+                      "en": "Web addresses only: the page must have this text, or it counts as failing.",
+                      "es": "Solo direcciones web: la página debe tener este texto, o cuenta como fallo.",
+                      "de": "Nur Webadressen: Die Seite muss diesen Text enthalten, sonst gilt sie als Fehler.",
+                      "zh-Hans": "仅限网址：页面必须包含此文字，否则视为失败。",
+                      "zh-Hant": "僅限網址：頁面必須包含此文字，否則視為失敗。"
+                    },
+                    "advanced": true,
+                    "placeholder": "\"status\":\"ok\""
+                  },
+                  "type": "string"
+                },
+                "statuses": {
+                  "title": "HTTP statuses that count as up",
+                  "description": "After following redirects: 200-399, 2xx, 200,204, 200-299 401…",
+                  "default": "200-399",
+                  "x-ui": {
+                    "label": {
+                      "en": "HTTP statuses that count as up",
+                      "es": "Estados HTTP que cuentan como bien",
+                      "de": "HTTP-Status, die als erreichbar gelten",
+                      "zh-Hans": "视为正常的 HTTP 状态码",
+                      "zh-Hant": "視為正常的 HTTP 狀態碼"
+                    },
+                    "help": {
+                      "en": "After following redirects: 200-399, 2xx, 200,204, 200-299 401…",
+                      "es": "Tras seguir las redirecciones: 200-399, 2xx, 200,204, 200-299 401…",
+                      "de": "Nach dem Folgen von Weiterleitungen: 200-399, 2xx, 200,204, 200-299 401…",
+                      "zh-Hans": "跟随重定向之后：200-399、2xx、200,204、200-299 401…",
+                      "zh-Hant": "跟隨重新導向之後：200-399、2xx、200,204、200-299 401…"
+                    },
+                    "advanced": true
+                  },
+                  "type": "string"
+                },
+                "ignoreCertificate": {
+                  "title": "Accept any certificate",
+                  "description": "For a lab’s self-signed certificate: its problems are shown, but don’t count as failing. Better: add your own CA below.",
+                  "default": false,
+                  "x-ui": {
+                    "label": {
+                      "en": "Accept any certificate",
+                      "es": "Aceptar cualquier certificado",
+                      "de": "Jedes Zertifikat akzeptieren",
+                      "zh-Hans": "接受任何证书",
+                      "zh-Hant": "接受任何憑證"
+                    },
+                    "help": {
+                      "en": "For a lab’s self-signed certificate: its problems are shown, but don’t count as failing. Better: add your own CA below.",
+                      "es": "Para el certificado autofirmado de un laboratorio: sus problemas se muestran, pero no cuentan como fallo. Mejor: añade tu propia CA abajo.",
+                      "de": "Für ein selbstsigniertes Zertifikat im Labor: Probleme werden angezeigt, gelten aber nicht als Fehler. Besser: unten die eigene CA eintragen.",
+                      "zh-Hans": "适用于实验环境的自签名证书：显示其问题，但不算失败。更好的做法：在下面添加你自己的 CA。",
+                      "zh-Hant": "適用於實驗環境的自簽憑證：顯示其問題，但不算失敗。更好的做法：在下面加入你自己的 CA。"
+                    },
+                    "advanced": true
+                  },
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxItems": 60
+          },
+          "kuma": {
+            "title": "Uptime Kuma status page",
+            "description": "Read the monitors of a public status page, as its address shows in the browser. No login: what the page shows.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Uptime Kuma status page",
+                "es": "Página de estado de Uptime Kuma",
+                "de": "Uptime-Kuma-Statusseite",
+                "zh-Hans": "Uptime Kuma 状态页",
+                "zh-Hant": "Uptime Kuma 狀態頁"
+              },
+              "help": {
+                "en": "Read the monitors of a public status page, as its address shows in the browser. No login: what the page shows.",
+                "es": "Lee los monitores de una página de estado pública, con la dirección que muestra el navegador. Sin usuario: lo que enseña la página.",
+                "de": "Liest die Monitore einer öffentlichen Statusseite, mit der Adresse aus dem Browser. Ohne Anmeldung: was die Seite zeigt.",
+                "zh-Hans": "读取公开状态页中的监控项，填写浏览器中显示的地址。无需登录：即状态页显示的内容。",
+                "zh-Hant": "讀取公開狀態頁中的監控項目，填寫瀏覽器中顯示的位址。無需登入：即狀態頁顯示的內容。"
+              },
+              "placeholder": "https://status.example.com/status/home",
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "gatus": {
+            "title": "Gatus",
+            "description": "Read Gatus’ endpoints: the address of its dashboard.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Gatus",
+                "es": "Gatus",
+                "de": "Gatus",
+                "zh-Hans": "Gatus",
+                "zh-Hant": "Gatus"
+              },
+              "help": {
+                "en": "Read Gatus’ endpoints: the address of its dashboard.",
+                "es": "Lee los endpoints de Gatus: la dirección de su panel.",
+                "de": "Liest die Endpunkte von Gatus: die Adresse seines Dashboards.",
+                "zh-Hans": "读取 Gatus 的端点：填写其仪表板地址。",
+                "zh-Hant": "讀取 Gatus 的端點：填寫其儀表板位址。"
+              },
+              "placeholder": "https://gatus.example.com",
+              "format": "url"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "ca": {
+            "title": "Your own CA (PEM file)",
+            "description": "Certificates signed by it are trusted, besides the system’s (a home lab’s, step-ca, a company’s).",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Your own CA (PEM file)",
+                "es": "Tu propia CA (archivo PEM)",
+                "de": "Eigene CA (PEM-Datei)",
+                "zh-Hans": "你自己的 CA（PEM 文件）",
+                "zh-Hant": "你自己的 CA（PEM 檔案）"
+              },
+              "help": {
+                "en": "Certificates signed by it are trusted, besides the system’s (a home lab’s, step-ca, a company’s).",
+                "es": "Se confía en los certificados que firme, además de los del sistema (de un laboratorio casero, step-ca, de una empresa).",
+                "de": "Von ihr signierte Zertifikate gelten zusätzlich zu denen des Systems als vertrauenswürdig (Heimlabor, step-ca, Firma).",
+                "zh-Hans": "除系统证书外，也信任它签发的证书（家庭实验室、step-ca、公司内部）。",
+                "zh-Hant": "除系統憑證外，也信任它簽發的憑證（家庭實驗室、step-ca、公司內部）。"
+              },
+              "advanced": true,
+              "placeholder": "/etc/ssl/my-ca.pem",
+              "format": "path"
+            },
+            "x-risk": "path",
+            "type": "string"
+          },
+          "downAfter": {
+            "title": "Down after failures in a row",
+            "description": "One failure can be a blip: it shows as failing, and it is down (with its alert) after this many in a row.",
+            "default": 2,
+            "x-ui": {
+              "label": {
+                "en": "Down after failures in a row",
+                "es": "Caído tras fallos seguidos",
+                "de": "Ausgefallen nach Fehlern in Folge",
+                "zh-Hans": "连续失败几次视为宕机",
+                "zh-Hant": "連續失敗幾次視為停擺"
+              },
+              "help": {
+                "en": "One failure can be a blip: it shows as failing, and it is down (with its alert) after this many in a row.",
+                "es": "Un fallo puede ser un tropiezo: se ve como fallando, y está caído (con su aviso) tras estos seguidos.",
+                "de": "Ein Fehler kann ein Aussetzer sein: Er wird als Fehler gezeigt und gilt nach so vielen in Folge als ausgefallen (mit Alarm).",
+                "zh-Hans": "一次失败可能只是偶发：显示为异常，连续达到此次数才视为宕机（并发出警报）。",
+                "zh-Hant": "一次失敗可能只是偶發：顯示為異常，連續達到此次數才視為停擺（並發出警報）。"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "latencyWarnMs": {
+            "title": "Slow from",
+            "description": "Answers slower than this paint amber.",
+            "default": 800,
+            "x-ui": {
+              "label": {
+                "en": "Slow from",
+                "es": "Lento desde",
+                "de": "Langsam ab",
+                "zh-Hans": "缓慢阈值",
+                "zh-Hant": "緩慢門檻"
+              },
+              "help": {
+                "en": "Answers slower than this paint amber.",
+                "es": "Las respuestas más lentas se pintan en ámbar.",
+                "de": "Langsamere Antworten werden gelb.",
+                "zh-Hans": "响应慢于此值显示为琥珀色。",
+                "zh-Hant": "回應慢於此值顯示為琥珀色。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 1
+          },
+          "latencyAlertMs": {
+            "title": "Too slow from",
+            "description": "Answers slower than this count as slow, in red.",
+            "default": 2000,
+            "x-ui": {
+              "label": {
+                "en": "Too slow from",
+                "es": "Demasiado lento desde",
+                "de": "Zu langsam ab",
+                "zh-Hans": "过慢阈值",
+                "zh-Hant": "過慢門檻"
+              },
+              "help": {
+                "en": "Answers slower than this count as slow, in red.",
+                "es": "Las respuestas más lentas cuentan como lentas, en rojo.",
+                "de": "Langsamere Antworten gelten als langsam, in Rot.",
+                "zh-Hans": "响应慢于此值视为缓慢，显示为红色。",
+                "zh-Hant": "回應慢於此值視為緩慢，顯示為紅色。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 1
+          },
+          "certWarnDays": {
+            "title": "Certificate: amber from (days left)",
+            "default": 21,
+            "x-ui": {
+              "label": {
+                "en": "Certificate: amber from (days left)",
+                "es": "Certificado: ámbar desde (días)",
+                "de": "Zertifikat: gelb ab (Tage)",
+                "zh-Hans": "证书：剩余天数琥珀色阈值",
+                "zh-Hant": "憑證：剩餘天數琥珀色門檻"
+              },
+              "unit": "d"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "certAlertDays": {
+            "title": "Certificate: alert from (days left)",
+            "description": "Red, and a full-screen alert. 0: never.",
+            "default": 7,
+            "x-ui": {
+              "label": {
+                "en": "Certificate: alert from (days left)",
+                "es": "Certificado: aviso desde (días)",
+                "de": "Zertifikat: Alarm ab (Tage)",
+                "zh-Hans": "证书：剩余天数警报阈值",
+                "zh-Hant": "憑證：剩餘天數警報門檻"
+              },
+              "help": {
+                "en": "Red, and a full-screen alert. 0: never.",
+                "es": "En rojo, y un aviso a pantalla completa. 0: nunca.",
+                "de": "Rot und ein Vollbild-Alarm. 0: nie.",
+                "zh-Hans": "显示为红色并全屏警报。0：从不。",
+                "zh-Hant": "顯示為紅色並全螢幕警報。0：從不。"
+              },
+              "unit": "d"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "services",
+      "name": {
+        "en": "Services",
+        "es": "Servicios",
+        "de": "Dienste",
+        "zh-Hans": "服务",
+        "zh-Hant": "服務"
+      },
+      "icon": "activity",
+      "widgets": [
+        "uptime/list",
+        "uptime/summary",
+        "uptime/service"
+      ],
+      "layouts": [
+        "wide",
+        "square"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-uptime/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-uptime#readme"
+  },
+  "resources": {
+    "memoryMb": 30,
+    "cpu": "low"
+  }
+}

@@ -1,0 +1,15 @@
+kiosko-plugin-uptime
+Copyright (c) Loksly. MIT licence (see LICENSE).
+
+It talks to the services whose addresses its user types (HTTP, TCP, TLS,
+with Node's own modules), to Uptime Kuma (https://github.com/louislam/uptime-kuma)
+public status pages and to Gatus (https://github.com/TwiN/gatus) over their
+HTTP APIs; it contains no code of theirs.
+
+The test fixtures:
+- src/fixtures/tls: test certificates made with OpenSSL by
+  scripts/make-test-certs.sh (a test root CA and leaves for localhost). Their
+  keys protect nothing; they are there so the tests run without OpenSSL.
+- src/fixtures/kuma, src/fixtures/gatus: answers of a real Uptime Kuma 2 and a
+  real Gatus, recorded with scripts/capture-monitors.ts from the containers
+  scripts/e2e.sh starts, checking a test web server of this repo.

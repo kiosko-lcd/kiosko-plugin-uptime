@@ -1,0 +1,150 @@
+# kiosko-plugin-uptime
+
+Your websites and services on the panel: up or down and since when, the time to answer, the day's uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. Quiet while all is well; a service down or a certificate near its end takes the screen.
+
+A plugin for [Kiosko](https://github.com/kiosko-lcd/kiosko), the widget mosaic for small USB LCD panels.
+
+![Services](docs/list-bar.png)
+
+## Install
+
+In Kiosko, **Plugins → Install from npm** → `kiosko-plugin-uptime`, then restart Kiosko. Or from a terminal:
+
+```sh
+npm install --prefix ~/.config/kiosko/plugins kiosko-plugin-uptime
+```
+
+(macOS: `~/Library/Application Support/Kiosko/plugins`, Windows: `%APPDATA%\Kiosko\plugins`.)
+
+## Requirements
+
+Nothing to install. The addresses to check, reachable from this machine. Optionally an [Uptime Kuma](https://github.com/louislam/uptime-kuma) **public status page**, or a [Gatus](https://github.com/TwiN/gatus), whose checks it reads as they are (no login).
+
+## What it does on your machine
+
+- **Network**: only the addresses you type (`network: user`): your checks, and the Uptime Kuma or Gatus you point it at. Nothing else, and nothing about them is sent anywhere.
+- **Files**: only the CA file you name, if you name one (`files: user`). Its own history, a day of checks per profile, is kept in its data folder.
+- It runs no programs.
+
+## Widgets
+
+### Services — `uptime/list`
+
+Your services, problems first: down (for how long, and why), failing, slow, a certificate near its end; then the rest in your order, each with its time to answer. Detailed rows, where there is room, add the day's uptime, since when it has been up, its certificate and its address. On a wide bar the list flows into columns.
+
+![Services](docs/list.png)
+
+![Square](docs/list-square.png) ![Small](docs/list-small.png) ![Tall](docs/list-tall.png)
+
+| Option | | Default |
+|---|---|---|
+| `services` | Which: names, addresses or Kuma/Gatus groups (`web`, `*.lan*`, `!backup*`) | all |
+| `onlyProblems` | Only the ones that want a look; while there are none, it passes its turn | `false` |
+| `rows`, `layout` | How many rows (0: as many as fit), `one-line` or `detailed` | auto |
+
+### One service — `uptime/service`
+
+One service in big: its time to answer (or *Down* and for how long), the last hour of answers (red where it failed), the day's uptime, its certificate. Empty: the one that most needs a look.
+
+![One service](docs/service.png) ![Down](docs/service-down.png)
+
+![Square](docs/service-square.png) ![Small](docs/service-small.png)
+
+| Option | | Default |
+|---|---|---|
+| `service` | Its name or address, as in the list | the one that most needs a look |
+
+### All good? — `uptime/summary`
+
+At a glance: a quiet tick and *All 8 up* while every service is well (idle, so a panel set to sleep when idle can); when something isn't, how many of each problem and which, in red.
+
+![All good](docs/summary-ok.png) ![Something isn't](docs/summary.png)
+
+![As a strip](docs/summary-strip.png)
+
+A **Services** page template (Editor → New page) puts the three together.
+
+## Data source
+
+### Services — `uptime/services`
+
+One **profile per set of services** if you like ("work", "home": Settings → Data sources → Services → *Add profile*); each widget picks its profile. Read every minute by default (from 10 s).
+
+| Option | | |
+|---|---|---|
+| `checks` | The list: a `name` and a `target` each, and for web addresses an `expect`ed text, the `statuses` that count as up (`200-399` after redirects) and `ignoreCertificate` | network |
+| `kuma` | An Uptime Kuma status page, as its address shows in the browser (`https://status.example.com/status/home`) | network |
+| `gatus` | A Gatus' address (`https://gatus.example.com`) | network |
+| `ca` | *Advanced*: a CA of your own (a PEM file): certificates it signed are trusted besides the system's | path |
+| `downAfter` | Failures in a row before a service is down (2): one is a blip, shown as *failing* | |
+| `latencyWarnMs`, `latencyAlertMs` | Amber, and *slow* in red, from these times to answer (0.8 s, 2 s) | |
+| `certWarnDays`, `certAlertDays` | Amber, and red with an alert, from these days left (21, 7; 0: never) | |
+
+What a target can be:
+
+| Target | What is checked |
+|---|---|
+| `https://example.com/health` | The page answers with a good status (and the expected text), following redirects; the time to its first byte; **its certificate**: the chain (expired, self-signed, unknown issuer, an expired intermediate), the name, the days left |
+| `example.com` | The same as `https://example.com` |
+| `http://grafana.lan:3000` | The page, without TLS |
+| `db.lan:5432`, `tcp://10.0.0.2:22`, `[fd00::2]:22` | A TCP connection opens |
+| `tls://mail.example.com:993` | The TLS handshake and its certificate, for anything that isn't a web page (IMAPS, MQTT over TLS, LDAPS) |
+
+A certificate problem makes the check fail, as it would make a browser refuse the site. For a lab's self-signed certificate, better than `ignoreCertificate` (shown, not failed): add your own CA in `ca`.
+
+Uptime Kuma: its **public** status page, the monitors on it and their last beats; a page shows no reason for a failure, so none is made up. Gatus: every endpoint, its group and host, its last results and the condition that failed (`[STATUS] (503) == 200`).
+
+### Going to a page of its own when something is down
+
+The source's data says `anyDown` (and how many, `down`): with Kiosko's context pages (Editor → page → *Show this page when…*), a page can come up by itself while any service is down: *A source's value* · `uptime/services` · `anyDown` · *is on*. In the config:
+
+```json
+"showWhen": [{ "label": "a service down", "source": "uptime/services", "path": "anyDown" }]
+```
+
+Or, more simply, keep `uptime/summary` on your usual page: it takes its tile while something is down.
+
+## Alerts
+
+Full screen, from the source (also with no widget, if you turn on **Watch for alerts without a widget** for it in Settings → Data sources):
+
+| | |
+|---|---|
+| **⟨Service⟩: down** (amber) | After `downAfter` failures in a row, with the reason; gone when it is back. A new outage is a new alert |
+| **⟨Service⟩: certificate ends in N d** (amber) | Within `certAlertDays` of its end |
+
+## Tested against
+
+- **Real servers on this machine**, in the unit tests (on Linux, macOS and Windows, no OpenSSL needed): HTTPS with a good certificate from a CA of the tests', with none trusted, expired, for another name, self-signed, and in date under an expired intermediate (`src/fixtures/tls`, made with `scripts/make-test-certs.sh`); HTTP answering 503, redirecting, in a loop, without the expected text, too slowly; TCP open and refused; TLS alone; a name that doesn't exist.
+- **nginx, a slow service, Gatus and Uptime Kuma 2**, in Docker (`scripts/e2e.sh`, Kuma set up by `scripts/e2e/kuma-setup.ts` through its own API): every case above through nginx's published ports, and both monitors read live. Their answers are recorded in `src/fixtures` for the unit tests.
+- **Kiosko 0.2.23**, in a sandbox, with the plugin isolated in its own process: a bar screen with the three widgets in Spanish, those servers checked, and the alerts raised and seen.
+
+```sh
+scripts/e2e.sh up
+node --conditions=source scripts/e2e/kuma-setup.ts http://127.0.0.1:18001
+UPTIME_E2E=1 npm test               # the e2e test too, against them
+node --conditions=source scripts/capture-monitors.ts   # src/fixtures/kuma, src/fixtures/gatus
+scripts/e2e.sh down
+```
+
+Not tried: Uptime Kuma 1.x (its status page API is the same one), status pages behind a login, and checks over IPv6 for real.
+
+## Development
+
+```sh
+npm install
+npm test          # node:test
+npm run check     # TypeScript
+npm run build     # dist/index.js, what Kiosko loads
+node --conditions=source scripts/screenshots.ts   # docs/*.png
+```
+
+To try it in a running Kiosko without publishing: `kiosko plugins link .` and restart Kiosko.
+
+Working on Kiosko and its plugins together: clone them side by side
+(`kiosko/` and `kiosko-plugins/kiosko-plugin-uptime/`) and run `npm install` in
+`kiosko/`; its workspaces link every plugin found in `../kiosko-plugins`.
+
+## License
+
+MIT. Uptime Kuma and Gatus are their authors'; this plugin reads their APIs and contains none of their code.
