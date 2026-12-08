@@ -6,6 +6,13 @@ with Node's own modules), to Uptime Kuma (https://github.com/louislam/uptime-kum
 public status pages and to Gatus (https://github.com/TwiN/gatus) over their
 HTTP APIs; it contains no code of theirs.
 
+It reads the public status pages of the providers its user picks (Atlassian
+Statuspage and incident.io pages, status.io's API for GitLab, Slack's and
+Google Cloud's own), with no account; what they say (incident titles and
+updates) is shown as they write it and belongs to each provider. Kiosko and
+this plugin are not affiliated with any of them; their names identify the
+pages read.
+
 The test fixtures:
 - src/fixtures/tls: test certificates made with OpenSSL by
   scripts/make-test-certs.sh (a test root CA and leaves for localhost). Their
@@ -13,3 +20,6 @@ The test fixtures:
 - src/fixtures/kuma, src/fixtures/gatus: answers of a real Uptime Kuma 2 and a
   real Gatus, recorded with scripts/capture-monitors.ts from the containers
   scripts/e2e.sh starts, checking a test web server of this repo.
+- src/fixtures/status: answers of the providers' public status pages,
+  recorded on 8 December 2026 (some histories cut to their first entries,
+  each entry as it came), for the parsing and replay tests.
