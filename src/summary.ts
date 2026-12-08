@@ -45,7 +45,7 @@ function counts(ctx: Ctx, list: Service[], d: UptimeData): Piece[] {
 }
 
 /** A tick in a ring, the colour of "all good". */
-function tick(g: Graphics, x: number, y: number, r: number, color: string): void {
+export function tick(g: Graphics, x: number, y: number, r: number, color: string): void {
   g.strokeStyle = color;
   g.lineWidth = Math.max(2, r * 0.16);
   g.lineCap = 'round';

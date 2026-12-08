@@ -9,13 +9,13 @@
     "zh-Hans": "你的服务",
     "zh-Hant": "你的服務"
   },
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": {
-    "en": "Your websites and services on the panel: up or down and since when, the time to answer, the day’s uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. Quiet while all is well; a service down or a certificate near its end takes the screen.",
-    "es": "Tus webs y servicios en el panel: si funcionan o están caídos y desde cuándo, cuánto tardan en responder, la disponibilidad del día y cuánto le queda a cada certificado. Comprobados desde este equipo (HTTP, TCP, TLS), o leídos de una página de estado de Uptime Kuma o de Gatus. Callado mientras todo va bien; un servicio caído o un certificado a punto de caducar ocupan la pantalla.",
-    "de": "Deine Websites und Dienste auf dem Panel: erreichbar oder ausgefallen und seit wann, die Antwortzeit, die Verfügbarkeit des Tages und wie lange jedes Zertifikat noch gilt. Von diesem Rechner geprüft (HTTP, TCP, TLS) oder von einer Uptime-Kuma-Statusseite bzw. Gatus gelesen. Ruhig, solange alles läuft; ein ausgefallener Dienst oder ein bald ablaufendes Zertifikat übernimmt den Bildschirm.",
-    "zh-Hans": "在副屏上查看你的网站和服务：是否正常、从何时开始、响应时间、当天在线率以及每个证书的剩余天数。从本机检查（HTTP、TCP、TLS），或读取 Uptime Kuma 状态页或 Gatus。一切正常时保持安静；服务宕机或证书即将到期时占据屏幕。",
-    "zh-Hant": "在面板上查看你的網站和服務：是否正常、從何時開始、回應時間、當天上線率以及每個憑證的剩餘天數。從本機檢查（HTTP、TCP、TLS），或讀取 Uptime Kuma 狀態頁或 Gatus。一切正常時保持安靜；服務停擺或憑證即將到期時佔據螢幕。"
+    "en": "Your websites and services on the panel: up or down and since when, the time to answer, the day’s uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. And the providers you depend on (GitHub, Claude, Cloudflare, npm…), from their public status pages. Quiet while all is well; a service down or a certificate near its end takes the screen.",
+    "es": "Tus webs y servicios en el panel: si funcionan o están caídos y desde cuándo, cuánto tardan en responder, la disponibilidad del día y cuánto le queda a cada certificado. Comprobados desde este equipo (HTTP, TCP, TLS), o leídos de una página de estado de Uptime Kuma o de Gatus. Y los proveedores de los que dependes (GitHub, Claude, Cloudflare, npm…), desde sus páginas de estado públicas. Callado mientras todo va bien; un servicio caído o un certificado a punto de caducar ocupan la pantalla.",
+    "de": "Deine Websites und Dienste auf dem Panel: erreichbar oder ausgefallen und seit wann, die Antwortzeit, die Verfügbarkeit des Tages und wie lange jedes Zertifikat noch gilt. Von diesem Rechner geprüft (HTTP, TCP, TLS) oder von einer Uptime-Kuma-Statusseite bzw. Gatus gelesen. Und die Anbieter, von denen du abhängst (GitHub, Claude, Cloudflare, npm…), aus ihren öffentlichen Statusseiten. Ruhig, solange alles läuft; ein ausgefallener Dienst oder ein bald ablaufendes Zertifikat übernimmt den Bildschirm.",
+    "zh-Hans": "在副屏上查看你的网站和服务：是否正常、从何时开始、响应时间、当天在线率以及每个证书的剩余天数。从本机检查（HTTP、TCP、TLS），或读取 Uptime Kuma 状态页或 Gatus。还有你依赖的服务商（GitHub、Claude、Cloudflare、npm…），来自它们的公开状态页。一切正常时保持安静；服务宕机或证书即将到期时占据屏幕。",
+    "zh-Hant": "在面板上查看你的網站和服務：是否正常、從何時開始、回應時間、當天上線率以及每個憑證的剩餘天數。從本機檢查（HTTP、TCP、TLS），或讀取 Uptime Kuma 狀態頁或 Gatus。還有你依賴的服務商（GitHub、Claude、Cloudflare、npm…），來自它們的公開狀態頁。一切正常時保持安靜；服務停擺或憑證即將到期時佔據螢幕。"
   },
   "author": "Loksly",
   "license": "MIT",
@@ -46,11 +46,37 @@
     "tls",
     "certificates",
     "homelab",
-    "latency"
+    "latency",
+    "statuspage",
+    "incident",
+    "outage",
+    "github",
+    "cloudflare",
+    "npm",
+    "claude"
   ],
   "permissions": {
     "network": [
-      "user"
+      "user",
+      "www.githubstatus.com",
+      "status.claude.com",
+      "www.cloudflarestatus.com",
+      "status.npmjs.org",
+      "api.status.io",
+      "status.openai.com",
+      "status.cloud.google.com",
+      "slack-status.com",
+      "bitbucket.status.atlassian.com",
+      "status.digitalocean.com",
+      "discordstatus.com",
+      "www.dockerstatus.com",
+      "status.dropbox.com",
+      "status.figma.com",
+      "linearstatus.com",
+      "www.netlifystatus.com",
+      "status.python.org",
+      "www.vercel-status.com",
+      "www.zoomstatus.com"
     ],
     "files": [
       "user"
@@ -82,6 +108,13 @@
       "path": "uptime/services: ca",
       "risk": [
         "path"
+      ],
+      "secret": false
+    },
+    {
+      "path": "uptime/providers: pages",
+      "risk": [
+        "network"
       ],
       "secret": false
     }
@@ -445,6 +478,174 @@
         }
       },
       "screenshot": "docs/summary.png",
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "uptime/providers",
+      "name": {
+        "en": "Providers",
+        "es": "Proveedores",
+        "de": "Anbieter",
+        "zh-Hans": "服务商",
+        "zh-Hant": "服務商"
+      },
+      "description": {
+        "en": "Incidents at GitHub, Claude, Cloudflare, npm and the other services you depend on, the worst first: what, since when, the parts it touches and the last update. Nothing while all is well.",
+        "es": "Incidencias de GitHub, Claude, Cloudflare, npm y los demás servicios de los que dependes, primero las más graves: qué pasa, desde cuándo, a qué partes afecta y la última actualización. Nada mientras todo va bien.",
+        "de": "Störungen bei GitHub, Claude, Cloudflare, npm und den anderen Diensten, von denen du abhängst, die schwersten zuerst: was, seit wann, welche Teile und das letzte Update. Nichts, solange alles läuft.",
+        "zh-Hans": "GitHub、Claude、Cloudflare、npm 以及你依赖的其他服务的故障，最严重的排在前面：发生了什么、从何时开始、影响哪些组件以及最新进展。一切正常时不显示。",
+        "zh-Hant": "GitHub、Claude、Cloudflare、npm 以及你依賴的其他服務的事件，最嚴重的排在前面：發生了什麼、從何時開始、影響哪些元件以及最新進展。一切正常時不顯示。"
+      },
+      "icon": "cloud-alert",
+      "category": "dev",
+      "tags": [
+        "status",
+        "statuspage",
+        "incident",
+        "outage",
+        "github",
+        "cloudflare",
+        "npm",
+        "claude"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 60
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "uptime/providers"
+      ],
+      "options": {
+        "default": {
+          "providers": [],
+          "minImpact": "notice",
+          "showAllGood": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "providers": {
+            "title": "Providers",
+            "description": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Providers",
+                "es": "Proveedores",
+                "de": "Anbieter",
+                "zh-Hans": "服务商",
+                "zh-Hant": "服務商"
+              },
+              "help": {
+                "en": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+                "es": "Vacío: todos. Nombres o patrones separados por comas: * vale por cualquier cosa y un ! delante excluye (web, acme/*, !*-old).",
+                "de": "Leer: alle. Namen oder Muster, durch Kommas getrennt: * steht für alles, ein ! davor schließt aus (web, acme/*, !*-old).",
+                "zh-Hant": "留空：全部。填入名稱或模式，以逗號分隔：* 代表任意字元，開頭加 ! 則排除（web, acme/*, !*-old）。",
+                "zh-Hans": "留空：全部。填写名称或模式，用逗号分隔：* 匹配任意内容，开头加 ! 表示排除（web, acme/*, !*-old）。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "uptime/providers",
+                "list": "providers"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "uptime/providers",
+                  "list": "providers"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "minImpact": {
+            "title": "Show from",
+            "description": "Providers open incidents of no impact for reports they are still looking into: \"any\" shows them too.",
+            "default": "notice",
+            "x-ui": {
+              "label": {
+                "en": "Show from",
+                "es": "Mostrar desde",
+                "de": "Anzeigen ab",
+                "zh-Hans": "显示级别",
+                "zh-Hant": "顯示級別"
+              },
+              "help": {
+                "en": "Providers open incidents of no impact for reports they are still looking into: \"any\" shows them too.",
+                "es": "Los proveedores abren incidencias sin impacto para avisos que aún están mirando: «cualquiera» también las muestra.",
+                "de": "Anbieter eröffnen Störungen ohne Auswirkung für Meldungen, die sie noch prüfen: „jede“ zeigt auch diese.",
+                "zh-Hans": "服务商会为仍在核查的报告开启“无影响”的故障：选择“任何故障”时也会显示。",
+                "zh-Hant": "服務商會為仍在查核的回報開啟「無影響」的事件：選擇「任何事件」時也會顯示。"
+              },
+              "labels": {
+                "notice": {
+                  "en": "Any incident",
+                  "es": "Cualquier incidencia",
+                  "de": "Jede Störung",
+                  "zh-Hans": "任何故障",
+                  "zh-Hant": "任何事件"
+                },
+                "minor": {
+                  "en": "Minor or worse",
+                  "es": "Leve o peor",
+                  "de": "Leicht oder schlimmer",
+                  "zh-Hans": "轻微及以上",
+                  "zh-Hant": "輕微及以上"
+                },
+                "major": {
+                  "en": "Major or worse",
+                  "es": "Grave o peor",
+                  "de": "Schwer oder schlimmer",
+                  "zh-Hans": "严重及以上",
+                  "zh-Hant": "嚴重及以上"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "notice",
+              "minor",
+              "major"
+            ]
+          },
+          "showAllGood": {
+            "title": "Show when all is well",
+            "description": "A quiet tick with the providers followed. Off: while nothing is wrong, the card passes its turn.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Show when all is well",
+                "es": "Mostrar cuando todo va bien",
+                "de": "Anzeigen, wenn alles läuft",
+                "zh-Hans": "一切正常时也显示",
+                "zh-Hant": "一切正常時也顯示"
+              },
+              "help": {
+                "en": "A quiet tick with the providers followed. Off: while nothing is wrong, the card passes its turn.",
+                "es": "Una marca tranquila con los proveedores que sigues. Apagado: mientras no pasa nada, la tarjeta cede su turno.",
+                "de": "Ein ruhiges Häkchen mit den verfolgten Anbietern. Aus: Solange nichts ist, gibt die Karte ihren Platz ab.",
+                "zh-Hans": "显示一个安静的勾和所关注的服务商。关闭：没有问题时，卡片让出位置。",
+                "zh-Hant": "顯示一個安靜的勾和所關注的服務商。關閉：沒有問題時，卡片讓出位置。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/providers.png",
       "animated": false,
       "urgent": true
     }
@@ -818,6 +1019,262 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 365
+          }
+        }
+      }
+    },
+    {
+      "type": "uptime/providers",
+      "name": {
+        "en": "Providers",
+        "es": "Proveedores",
+        "de": "Anbieter",
+        "zh-Hans": "服务商",
+        "zh-Hant": "服務商"
+      },
+      "description": {
+        "en": "Whether GitHub, Claude, Cloudflare, npm and other services you depend on have an incident open, from their public status pages (no account).",
+        "es": "Si GitHub, Claude, Cloudflare, npm y otros servicios de los que dependes tienen una incidencia abierta, desde sus páginas de estado públicas (sin cuenta).",
+        "de": "Ob GitHub, Claude, Cloudflare, npm und andere Dienste, von denen du abhängst, gerade eine Störung haben, aus ihren öffentlichen Statusseiten (ohne Konto).",
+        "zh-Hans": "GitHub、Claude、Cloudflare、npm 等你依赖的服务是否有正在进行的故障，来自它们的公开状态页（无需账号）。",
+        "zh-Hant": "GitHub、Claude、Cloudflare、npm 等你依賴的服務是否有進行中的事件，來自它們的公開狀態頁（無需帳號）。"
+      },
+      "polled": true,
+      "intervalMs": 300000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "providers": [
+            "github",
+            "claude",
+            "cloudflare",
+            "npm"
+          ],
+          "pages": [],
+          "components": [],
+          "maintenance": false,
+          "alertFrom": "major"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "providers": {
+            "title": "Providers",
+            "description": "Their public status pages, read every few minutes. Incidents come as each provider writes them: in English.",
+            "default": [
+              "github",
+              "claude",
+              "cloudflare",
+              "npm"
+            ],
+            "x-ui": {
+              "label": {
+                "en": "Providers",
+                "es": "Proveedores",
+                "de": "Anbieter",
+                "zh-Hans": "服务商",
+                "zh-Hant": "服務商"
+              },
+              "help": {
+                "en": "Their public status pages, read every few minutes. Incidents come as each provider writes them: in English.",
+                "es": "Sus páginas de estado públicas, leídas cada pocos minutos. Las incidencias llegan como las escribe cada proveedor: en inglés.",
+                "de": "Ihre öffentlichen Statusseiten, alle paar Minuten gelesen. Störungen kommen so, wie jeder Anbieter sie schreibt: auf Englisch.",
+                "zh-Hans": "读取它们的公开状态页，每隔几分钟一次。故障内容按各服务商的原文显示：英文。",
+                "zh-Hant": "讀取它們的公開狀態頁，每隔幾分鐘一次。事件內容按各服務商的原文顯示：英文。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "github",
+              "x-ui": {
+                "labels": {
+                  "github": "GitHub",
+                  "claude": "Claude",
+                  "cloudflare": "Cloudflare",
+                  "npm": "npm",
+                  "gitlab": "GitLab",
+                  "openai": "OpenAI",
+                  "gcloud": "Google Cloud",
+                  "slack": "Slack",
+                  "bitbucket": "Bitbucket",
+                  "digitalocean": "DigitalOcean",
+                  "discord": "Discord",
+                  "docker": "Docker",
+                  "dropbox": "Dropbox",
+                  "figma": "Figma",
+                  "linear": "Linear",
+                  "netlify": "Netlify",
+                  "pypi": "PyPI",
+                  "vercel": "Vercel",
+                  "zoom": "Zoom"
+                }
+              },
+              "type": "string",
+              "enum": [
+                "github",
+                "claude",
+                "cloudflare",
+                "npm",
+                "gitlab",
+                "openai",
+                "gcloud",
+                "slack",
+                "bitbucket",
+                "digitalocean",
+                "discord",
+                "docker",
+                "dropbox",
+                "figma",
+                "linear",
+                "netlify",
+                "pypi",
+                "vercel",
+                "zoom"
+              ]
+            }
+          },
+          "pages": {
+            "title": "Other status pages",
+            "description": "Any Atlassian Statuspage, or one that answers like it (incident.io’s), as its address shows in the browser.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Other status pages",
+                "es": "Otras páginas de estado",
+                "de": "Weitere Statusseiten",
+                "zh-Hans": "其他状态页",
+                "zh-Hant": "其他狀態頁"
+              },
+              "help": {
+                "en": "Any Atlassian Statuspage, or one that answers like it (incident.io’s), as its address shows in the browser.",
+                "es": "Cualquier Statuspage de Atlassian, o que responda como una (las de incident.io), con la dirección que muestra el navegador.",
+                "de": "Jede Atlassian-Statuspage oder eine, die wie eine antwortet (die von incident.io), mit der Adresse aus dem Browser.",
+                "zh-Hans": "任何 Atlassian Statuspage，或以相同方式响应的状态页（incident.io 的），填写浏览器中显示的地址。",
+                "zh-Hant": "任何 Atlassian Statuspage，或以相同方式回應的狀態頁（incident.io 的），填寫瀏覽器中顯示的位址。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "https://status.example.com",
+                "format": "url"
+              },
+              "x-risk": "network",
+              "type": "string"
+            },
+            "maxItems": 20
+          },
+          "components": {
+            "title": "Only these parts",
+            "description": "Parts as the pages name them (Actions, Git Operations, Claude API…), comma-separated; * matches anything, a leading ! leaves out. An incident that names none of its parts always counts.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Only these parts",
+                "es": "Solo estas partes",
+                "de": "Nur diese Teile",
+                "zh-Hans": "只看这些组件",
+                "zh-Hant": "只看這些元件"
+              },
+              "help": {
+                "en": "Parts as the pages name them (Actions, Git Operations, Claude API…), comma-separated; * matches anything, a leading ! leaves out. An incident that names none of its parts always counts.",
+                "es": "Partes como las nombran las páginas (Actions, Git Operations, Claude API…), separadas por comas; * vale por cualquier cosa, un ! delante excluye. Una incidencia que no nombra partes cuenta siempre.",
+                "de": "Teile so, wie die Seiten sie nennen (Actions, Git Operations, Claude API…), durch Kommas getrennt; * steht für alles, ein ! davor schließt aus. Eine Störung ohne genannte Teile zählt immer.",
+                "zh-Hans": "按状态页上的名称填写组件（Actions、Git Operations、Claude API…），用逗号分隔；* 匹配任意内容，前面加 ! 表示排除。没有列出组件的故障总会计入。",
+                "zh-Hant": "按狀態頁上的名稱填寫元件（Actions、Git Operations、Claude API…），以逗號分隔；* 代表任意內容，前面加 ! 表示排除。沒有列出元件的事件一律計入。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "uptime/providers",
+                "list": "components"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "uptime/providers",
+                  "list": "components"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "maintenance": {
+            "title": "Maintenance under way too",
+            "description": "Planned work the provider has started. Off: only incidents.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Maintenance under way too",
+                "es": "También el mantenimiento en curso",
+                "de": "Auch laufende Wartung",
+                "zh-Hans": "也显示正在进行的维护",
+                "zh-Hant": "也顯示正在進行的維護"
+              },
+              "help": {
+                "en": "Planned work the provider has started. Off: only incidents.",
+                "es": "Trabajos planificados que el proveedor ya ha empezado. Apagado: solo incidencias.",
+                "de": "Geplante Arbeiten, die der Anbieter begonnen hat. Aus: nur Störungen.",
+                "zh-Hans": "服务商已开始的计划内工作。关闭：只显示故障。",
+                "zh-Hant": "服務商已開始的計畫內工作。關閉：只顯示事件。"
+              }
+            },
+            "type": "boolean"
+          },
+          "alertFrom": {
+            "title": "Full-screen alert",
+            "description": "For an incident this bad, once (again if it gets worse).",
+            "default": "major",
+            "x-ui": {
+              "label": {
+                "en": "Full-screen alert",
+                "es": "Aviso a pantalla completa",
+                "de": "Vollbild-Alarm",
+                "zh-Hans": "全屏警报",
+                "zh-Hant": "全螢幕警報"
+              },
+              "help": {
+                "en": "For an incident this bad, once (again if it gets worse).",
+                "es": "Para una incidencia así de grave, una vez (otra si empeora).",
+                "de": "Bei einer so schweren Störung, einmal (erneut, wenn sie schlimmer wird).",
+                "zh-Hans": "对于这种程度的故障提醒一次（若加重则再次提醒）。",
+                "zh-Hant": "對於這種程度的事件提醒一次（若加重則再次提醒）。"
+              },
+              "labels": {
+                "off": {
+                  "en": "Never",
+                  "es": "Nunca",
+                  "de": "Nie",
+                  "zh-Hans": "从不",
+                  "zh-Hant": "從不"
+                },
+                "major": {
+                  "en": "Major or critical",
+                  "es": "Grave o crítica",
+                  "de": "Schwer oder kritisch",
+                  "zh-Hans": "严重或危急",
+                  "zh-Hant": "嚴重或危急"
+                },
+                "critical": {
+                  "en": "Critical only",
+                  "es": "Solo crítica",
+                  "de": "Nur kritisch",
+                  "zh-Hans": "仅危急",
+                  "zh-Hant": "僅危急"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "off",
+              "major",
+              "critical"
+            ]
           }
         }
       }

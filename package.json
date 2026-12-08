@@ -1,7 +1,7 @@
 {
   "name": "kiosko-plugin-uptime",
-  "version": "0.1.1",
-  "description": "Your websites and services on the panel: up or down and since when, the time to answer, the day's uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. Quiet while all is well; a service down or a certificate near its end takes the screen.",
+  "version": "0.2.0",
+  "description": "Your websites and services on the panel: up or down and since when, the time to answer, the day's uptime and how long each certificate has left. Checked from this machine (HTTP, TCP, TLS), or read from an Uptime Kuma status page or Gatus. And the providers you depend on (GitHub, Claude, Cloudflare, npm…), from their public status pages. Quiet while all is well; a service down or a certificate near its end takes the screen.",
   "type": "module",
   "license": "MIT",
   "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
