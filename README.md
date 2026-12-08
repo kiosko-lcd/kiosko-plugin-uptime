@@ -66,7 +66,7 @@ A **Services** page template (Editor → New page) puts the three together.
 
 ### Providers — `uptime/providers`
 
-The incidents open at the providers you depend on, the worst first: who, how bad and how it stands (*Critical · Investigating*), for how long, what (as the provider writes it: in English), the parts it touches and its last update. Nothing while all is well: the card passes its turn, and lets the panel sleep. A major or critical incident takes its tile.
+The incidents open at the providers you depend on, the worst first: who, how bad and how it stands (*Critical · Investigating*), for how long, what (as the provider writes it: in English), the parts it touches and its last update. Nothing while all is well: the card passes its turn, and lets the panel sleep (`showAllGood` keeps a quiet tick instead). A major or critical incident takes its tile. With no provider chosen yet, the card stays and says where to choose them. A part not working well with no incident to name (incident.io's pages say so per part) counts only if it is one of the parts followed.
 
 ![Providers](docs/providers.png)
 
@@ -126,7 +126,7 @@ Whether the services you depend on have an incident open, from their public stat
 
 How it reads them, politely:
 
-- **Statuspage** (GitHub, Claude, Cloudflare, npm and most): two small documents, the page's summary of itself (`/api/v2/status.json`, about 200 bytes) and its open incidents (`/api/v2/incidents/unresolved.json`), asked with the ETag of the last answer, so a page with nothing new answers *304* and nothing more. Never the full `summary.json` (Cloudflare's is 220 kB, with hundreds of data centres) unless the page has no list of open incidents: **incident.io**'s pages (OpenAI, Docker, Linear) answer as a Statuspage but only with their summary, a few kB.
+- **Statuspage** (GitHub, Claude, Cloudflare, npm and most): two small documents, the page's summary of itself (`/api/v2/status.json`, about 200 bytes) and its open incidents (`/api/v2/incidents/unresolved.json`), asked with the ETag of the last answer, so a page with nothing new answers *304* and nothing more. Never the full `summary.json` (Cloudflare's is 220 kB, with hundreds of data centres) unless the page has no list of open incidents: **incident.io**'s pages (OpenAI, Docker, Linear) answer as a Statuspage but only with their summary, a few kB, which names the parts not working well but not the incidents: while it says something is wrong, their last incidents too (`/api/v2/incidents.json`, with its ETag), and the open ones among them are shown and alerted.
 - **GitLab** is on status.io: its public status (`api.status.io`), the parts not working well and its incidents.
 - **Slack** and **Google Cloud** have their own: Slack's current incidents, Google Cloud's `incidents.json` (asked with `If-Modified-Since`).
 - A page that answers *429* or *503* with a time to come back is left alone until then; one that fails keeps its last read for 30 minutes, then the card says it isn't answering (only when it is showing something else: a page that doesn't answer never breaks the quiet).
@@ -153,7 +153,7 @@ Full screen, from the source (also with no widget, if you turn on **Watch for al
 |---|---|
 | **⟨Service⟩: down** (amber) | After `downAfter` failures in a row, with the reason; gone when it is back. A new outage is a new alert |
 | **⟨Service⟩: certificate ends in N d** (amber) | Within `certAlertDays` of its end |
-| **⟨Provider⟩: ⟨incident⟩** (amber; red if critical) | An incident of `alertFrom` or worse, in the parts followed; once per incident, and again if it gets worse |
+| **⟨Provider⟩: ⟨incident⟩** (amber, even if critical: it is someone else's to fix) | An incident of `alertFrom` or worse, in the parts followed; once per incident, and again if it gets worse |
 
 ## Tested against
 

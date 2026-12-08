@@ -8,7 +8,7 @@
  * of the impact chosen or worse, once per incident and impact (one that
  * grows from minor to major alerts again).
  */
-import { createHttp, defineSource, matchFilter, t, type Alert, type Filter, type HttpClient, type Infer } from '@kiosko/sdk';
+import { createHttp, defineSource, filterPatterns, matchFilter, t, type Alert, type Filter, type HttpClient, type Infer } from '@kiosko/sdk';
 import { L } from './i18n.ts';
 import { demoProviders } from './providers-demo.ts';
 import { customPage, failureOf, IMPACT_RANK, PROVIDER_IDS, PROVIDERS, readProvider, type Impact, type Provider, type ProvidersData, type ProviderStatus } from './providers.ts';
@@ -138,9 +138,11 @@ export function followed(p: ProviderStatus, o: Partial<ProvidersOptions>): Provi
   const degraded = (p.degraded ?? []).filter((c) => matchFilter(c, o.components));
   const left = p.incidents.length - incidents.length;
   const { degraded: _, ...rest } = p;
+  // Not well only in parts left out, with no incident: well, for this profile.
+  const elsewhere = filterPatterns(o.components).length > 0 && !p.incidents.length && !!p.degraded?.length && !degraded.length;
   return {
     ...rest,
-    indicator: p.indicator === 'maintenance' && !o.maintenance ? 'none' : p.indicator,
+    indicator: (p.indicator === 'maintenance' && !o.maintenance) || elsewhere ? 'none' : p.indicator,
     incidents,
     ...(degraded.length ? { degraded } : {}),
     ...(left ? { filtered: left } : {}),
@@ -167,8 +169,9 @@ export function alertsOf(data: ProvidersData | undefined, o: Partial<ProvidersOp
       if (i.impact === 'maintenance' || IMPACT_RANK[i.impact] < from) continue;
       out.push({
         id: `provider-${p.id}-${i.id}-${i.impact}`,
-        level: i.impact === 'critical' ? 'critical' : 'warn',
-        icon: 'cloud-alert',
+        // Someone else's incident: a warning to know of, never Kiosko's critical (which is for what is yours to act on).
+        level: 'warn',
+        icon: 'triangle-alert',
         title: each(() => `${p.name}: ${i.title}`),
         text: each((l) => [say(IMPACT_WORD[i.impact], l), i.components.slice(0, 4).join(', ')].filter(Boolean).join(' · ')),
       });

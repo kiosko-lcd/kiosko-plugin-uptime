@@ -66,6 +66,43 @@ test('two small documents a page, 304 when nothing changed; incident.io’s page
   assert.equal(p.asked.length, 0);
 });
 
+test('incident.io: while its summary says something is wrong, the open incidents come from incidents.json, titled and alerted', async () => {
+  // OpenAI on 4 December at 23:00 UTC, the Agents API failing: its summary (no list of incidents in it) and its last incidents as they stood.
+  const at = Date.parse('2026-12-04T23:00:00Z');
+  const summary = JSON.parse(fx('openai-summary.json')) as { status: object; components: { name: string; status: string }[] };
+  summary.status = { indicator: 'major', description: 'Partial System Outage' };
+  summary.components = summary.components.map((c) => (c.name === 'Agents' ? { ...c, status: 'partial_outage' } : c));
+  const recorded = JSON.parse(fx('openai-incidents.json')) as { incidents: { created_at: string; resolved_at: string }[] };
+  const then = { incidents: [...asOf(recorded, at).incidents, ...recorded.incidents.filter((i) => Date.parse(i.resolved_at) <= at)] };
+  const p = pages({
+    [`${OA}/status.json`]: { body: fx('openai-status.json') },
+    [`${OA}/summary.json`]: { body: JSON.stringify(summary) },
+    [`${OA}/incidents.json`]: { body: JSON.stringify(then) },
+  });
+  p.at(at);
+  const d = await readProviders({ options: { providers: ['openai'] } }, p.now);
+  const oa = d.providers[0]!;
+  assert.deepEqual([oa.indicator, oa.degraded], ['major', ['Agents']]);
+  assert.deepEqual(oa.incidents.map((i) => [i.title, i.impact]), [['Intermittent errors starting and resuming Codex Cloud tasks', 'none'], ['Elevated error rates in the Agents API', 'major']]);
+  assert.ok(p.asked.some((a) => a.url === `${OA}/incidents.json`));
+  const alerts = alertsOf(d, {});
+  assert.deepEqual(alerts.map((a) => [a.level, a.icon, (a.title as Record<string, string>).en]), [['warn', 'triangle-alert', 'OpenAI: Elevated error rates in the Agents API']]);
+  // Over (as recorded on 7 December, every one resolved): none left, though the summary still lagged.
+  const over = pages({
+    [`${OA}/status.json`]: { body: fx('openai-status.json') },
+    [`${OA}/summary.json`]: { body: JSON.stringify(summary) },
+    [`${OA}/incidents.json`]: { body: fx('openai-incidents.json') },
+  });
+  assert.deepEqual((await readProviders({ options: { providers: ['openai'] } }, over.now)).providers[0]!.incidents, []);
+  // A page with neither list: the summary alone, not a page that fails.
+  const bare = pages({
+    [`${OA}/status.json`]: { body: fx('openai-status.json') },
+    [`${OA}/summary.json`]: { body: JSON.stringify(summary) },
+  });
+  const alone = (await readProviders({ options: { providers: ['openai'] } }, bare.now)).providers[0]!;
+  assert.deepEqual([alone.indicator, alone.incidents.length, alone.error], ['major', 0, undefined]);
+});
+
 test('a page that fails keeps its last read for a while; one that asks to wait is left alone until then', async () => {
   let down = false;
   const p = pages({
@@ -114,6 +151,11 @@ test('the parts followed: an incident of other parts is left out, and the page�
   assert.deepEqual([out.incidents.length, out.filtered], [0, 1]);
   assert.equal(followed({ ...cf, indicator: 'maintenance', incidents: [] }, {}).indicator, 'none');
   assert.equal(followed({ ...cf, indicator: 'maintenance', incidents: [] }, { maintenance: true }).indicator, 'maintenance');
+  // A page that is only "not well" (no incident) in parts left out: all well for this profile; in parts followed, not.
+  const parts = { id: 'openai', name: 'OpenAI', indicator: 'minor' as const, incidents: [], degraded: ['Sora'] };
+  assert.equal(followed(parts, { components: ['ChatGPT', 'Responses'] }).indicator, 'none');
+  assert.equal(followed(parts, { components: ['Sora'] }).indicator, 'minor');
+  assert.equal(followed(parts, {}).indicator, 'minor');
 });
 
 test('alerts: a major or critical incident, once per incident and impact; none for minor ones, the samples, or when off', () => {
@@ -128,7 +170,9 @@ test('alerts: a major or critical incident, once per incident and impact; none f
   const alerts = alertsOf(data, {});
   assert.equal(alerts.length, 1);
   assert.equal(alerts[0]!.id, 'provider-github-x1-critical');
-  assert.equal(alerts[0]!.level, 'critical');
+  // Someone else's incident, even a critical one: a warning, with an icon Kiosko has.
+  assert.equal(alerts[0]!.level, 'warn');
+  assert.equal(alerts[0]!.icon, 'triangle-alert');
   assert.deepEqual(alerts[0]!.title, { en: 'GitHub: Disruption with GitHub Actions', es: 'GitHub: Disruption with GitHub Actions', de: 'GitHub: Disruption with GitHub Actions', 'zh-Hant': 'GitHub: Disruption with GitHub Actions', 'zh-Hans': 'GitHub: Disruption with GitHub Actions' });
   assert.equal((alerts[0]!.text as Record<string, string>).es, 'Crítica · Actions, Pages');
   assert.deepEqual(alertsOf(data, { alertFrom: 'off' }), []);

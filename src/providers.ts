@@ -117,18 +117,23 @@ const time = (s: unknown): number => {
 const text = (s: unknown) => (typeof s === 'string' ? s : '');
 const asImpact = (s: unknown): Impact => (s === 'minor' || s === 'major' || s === 'critical' || s === 'maintenance' ? s : 'none');
 
+/** The named entities status pages write. */
+const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: '’', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', bull: '•', middot: '·' };
+
 /** Plain text out of an update: tags out, entities read, spaces tidied, a few hundred characters at most. */
 export function plain(html: string, max = 400): string {
   const out = html
     .replace(/<br\s*\/?>|<\/p>|<\/li>/gi, '\n')
     .replace(/<[^>]*>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;|&rsquo;/g, '’')
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    // Entities in one pass (so `&amp;lt;` stays `&lt;`), numbers in decimal or hex; one that names no character goes.
+    .replace(/&(#x[0-9a-f]{1,8}|#\d{1,10}|[a-z]{2,8});/gi, (whole, e: string) => {
+      if (e[0] === '#') {
+        const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+        if (n === 39) return '’';
+        return n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : '';
+      }
+      return ENTITIES[e.toLowerCase()] ?? whole;
+    })
     // Markdown's headings and emphasis, as Google Cloud writes its updates.
     .replace(/^#+\s*/gm, '')
     .replace(/\*\*|__/g, '')
@@ -387,12 +392,22 @@ export async function readProvider(http: HttpClient, p: Provider, o: ReadOptions
   const summary = await get('/api/v2/summary.json');
   const s = parsePageStatus(summary);
   const degraded = parseSpDegraded(summary);
+  // incident.io's summary has no incidents: the open ones are in `incidents.json` (the last ones, open or not; asked
+  // again only if changed, with its ETag) only while the page says something is wrong.
+  const listed = Array.isArray((summary as { incidents?: unknown } | null)?.incidents);
+  const recent = async () =>
+    get('/api/v2/incidents.json').catch((err: unknown) => {
+      // A page that has neither: what the summary says is all there is.
+      if (err instanceof HttpError && err.status === 404) return null;
+      throw err;
+    });
+  const incidents = listed ? parseSpIncidents(summary) : s.indicator !== 'none' || degraded.length ? parseSpIncidents(await recent()) : [];
   return {
     ...base,
     name: p.id.startsWith('page:') ? (s.name ?? p.name) : p.name,
     indicator: s.indicator,
     ...(s.description ? { description: s.description } : {}),
-    incidents: [...parseSpIncidents(summary), ...(o.maintenance ? parseSpMaintenances(summary) : [])],
+    incidents: [...incidents, ...(o.maintenance ? parseSpMaintenances(summary) : [])],
     ...(degraded.length ? { degraded } : {}),
   };
 }

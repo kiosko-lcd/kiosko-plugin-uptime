@@ -310,7 +310,8 @@ export const providersWidget = defineWidget<typeof providersWidgetOptions, undef
   size: { min: { w: 160, h: 60 }, preferred: { w: 480, h: 240 } },
   sources: [PROVIDERS_SOURCE],
   options: providersWidgetOptions,
-  redraw: 'minute',
+  // "Since" moves on while something is wrong; "All operational" doesn't.
+  redraw: ({ sources, options }) => (entriesOf(dataOf(sources), options).entries.length ? 'minute' : 'never'),
   hideWhenEmpty: true,
   render,
   urgent: ({ sources, options }) => entriesOf(dataOf(sources), options).entries.some((e) => e.impact === 'major' || e.impact === 'critical'),
@@ -318,7 +319,8 @@ export const providersWidget = defineWidget<typeof providersWidgetOptions, undef
   empty: ({ sources, options }) => {
     const d = dataOf(sources);
     if (!d) return false;
-    if (d.unconfigured) return true;
+    // Nothing chosen yet: the tile says where to choose them.
+    if (d.unconfigured) return false;
     return !options.showAllGood && !entriesOf(d, options).entries.length;
   },
   demo: ({ now }) => ({ sources: { [PROVIDERS_SOURCE]: demoProviders(now) } }),

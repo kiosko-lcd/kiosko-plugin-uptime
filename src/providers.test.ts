@@ -101,6 +101,10 @@ test('Google Cloud: the incidents under way at a moment, an outage of high sever
 test('plain text out of updates, and status pages of one’s own', () => {
   assert.equal(plain('<p>We&#39;re on it.&nbsp;<br><br>More &amp; soon.</p>'), 'We’re on it. More & soon.');
   assert.equal(plain('# Summary:\n**Customers** saw errors.'), 'Summary: Customers saw errors.');
+  // Numbers in hex too; one past Unicode, or half a surrogate, is dropped instead of throwing (a RangeError stopped the read).
+  assert.equal(plain('caf&#xE9; &#X2014; &#233;'), 'café — é');
+  assert.equal(plain('a&#99999999;b &#xD800;c &#0;d'), 'ab c d');
+  assert.equal(plain('&amp;lt;b&amp;gt; &hellip; &ldquo;ok&rdquo; &unknown;'), '&lt;b&gt; … “ok” &unknown;');
   assert.ok(plain('word '.repeat(200)).length <= 400);
   assert.deepEqual(customPage('status.example.com/'), { id: 'page:status.example.com', name: 'status.example.com', kind: 'statuspage', base: 'https://status.example.com' });
   assert.equal(customPage('https://status.example.com/api/v2/summary.json')!.base, 'https://status.example.com');

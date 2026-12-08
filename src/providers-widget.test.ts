@@ -102,6 +102,11 @@ test('quiet while all is well: out of the rotation, or a tick if asked; a page t
   assert.equal(widgetState(providersWidget, 'idle', { now, sources: on(busy) }), false);
   assert.equal(widgetState(providersWidget, 'urgent', { now, sources: on(busy) }), true);
   assert.equal(widgetState(providersWidget, 'urgent', { now, sources: on(data(cloudflare)) }), false);
-  // Nothing chosen: out of the way.
-  assert.equal(widgetState(providersWidget, 'empty', { now, sources: on({ providers: [], readAt: now, unconfigured: true }) }), true);
+  // Nothing chosen yet: the tile stays to say where to choose them.
+  assert.equal(widgetState(providersWidget, 'empty', { now, sources: on({ providers: [], readAt: now, unconfigured: true }) }), false);
+  assert.ok(renderWidget(providersWidget, { now, sources: on({ providers: [], readAt: now, unconfigured: true }) }).texts.some((t) => t.includes('Settings')));
+  // Repainted each minute only while something is wrong (its "since" moves); "All operational" stays.
+  const redraw = providersWidget.redraw as (c: { sources: Record<string, unknown>; options: Record<string, unknown> }) => string;
+  assert.equal(redraw({ sources: on(fine), options: { providers: [], minImpact: 'minor' } }), 'never');
+  assert.equal(redraw({ sources: on(busy), options: { providers: [], minImpact: 'minor' } }), 'minute');
 });
