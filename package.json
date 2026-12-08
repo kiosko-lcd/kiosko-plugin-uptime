@@ -41,7 +41,7 @@
   "kiosko": {
     "plugin": "./dist/index.js",
     "id": "uptime",
-    "sdk": "^0.2.0",
+    "sdk": "^0.2.12",
     "languages": [
       "en",
       "es",
@@ -74,7 +74,7 @@
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
-    "@kiosko/sdk": "^0.2.0"
+    "@kiosko/sdk": "^0.2.12"
   },
   "devDependencies": {
     "@kiosko/sdk": "^0.2.20",

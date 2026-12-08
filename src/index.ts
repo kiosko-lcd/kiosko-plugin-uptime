@@ -38,7 +38,7 @@ export default definePlugin({
   homepage: 'https://github.com/kiosko-lcd/kiosko-plugin-uptime#readme',
   repository: 'https://github.com/kiosko-lcd/kiosko-plugin-uptime',
   icon: 'activity',
-  sdk: '^0.2.0',
+  sdk: '^0.2.12',
   platforms: ['linux', 'darwin', 'win32'],
   languages: LANGUAGES,
   permissions: { network: ['user', ...PROVIDER_HOSTS], files: ['user'] },
