@@ -32,7 +32,9 @@ test('list: problems first, then the rest in their order; only the problems if a
 });
 
 test('list: what each row says on its right', () => {
-  const r = renderWidget(list, { sources: src(demo), size: { w: 560, h: 300 }, now: NOW, locale: 'en' });
+  // Wide enough for the reason beside the time with the panel's own fonts (DejaVu is wider than Arial;
+  // on a narrower tile the reason is left out, as it should be).
+  const r = renderWidget(list, { sources: src(demo), size: { w: 640, h: 300 }, now: NOW, locale: 'en' });
   assert.equal(r.outside, 0);
   for (const t of ['Backups', 'Down 11 min', 'connection refused', '2.4 s', '42 ms', 'cert 9 d', 'Mail']) assert.ok(r.texts.includes(t), `${t} in ${JSON.stringify(r.texts)}`);
   // Spanish says more: on a wider tile (one column still), so the reason fits beside the time.
