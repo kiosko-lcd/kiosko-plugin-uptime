@@ -10,6 +10,7 @@ import { createHttp } from '@kiosko/sdk';
 import { asOf } from './status-replay.ts';
 import { alertsOf, followed, http, HTTP_AGENT, KEEP_STALE_MS, providersOf, readProviders, resetProviders } from './providers-source.ts';
 import { resetSummaryOnly } from './providers.ts';
+import { VERSION } from './version.ts';
 import { demoProviders } from './providers-demo.ts';
 
 const fx = (name: string) => readFileSync(new URL(`fixtures/status/${name}`, import.meta.url), 'utf8');
@@ -51,7 +52,7 @@ test('two small documents a page, 304 when nothing changed; incident.io’s page
   const d = await readProviders({ options }, p.now);
   assert.deepEqual(d.providers.map((x) => [x.name, x.indicator, x.incidents.length]), [['GitHub', 'none', 0], ['Cloudflare', 'minor', 1], ['OpenAI', 'none', 0]]);
   assert.deepEqual(p.asked.map((a) => a.url).sort(), [`${CF}/incidents/unresolved.json`, `${CF}/status.json`, `${GH}/incidents/unresolved.json`, `${GH}/status.json`, `${OA}/incidents/unresolved.json`, `${OA}/status.json`, `${OA}/summary.json`].sort());
-  assert.ok(p.asked.every((a) => a.agent === 'kiosko-plugin-uptime/0.2.0 Kiosko (+https://kioskolcd.dev)'));
+  assert.ok(p.asked.every((a) => a.agent === `kiosko-plugin-uptime/${VERSION} Kiosko (+https://kioskolcd.dev)`));
   // Five minutes later: the same documents, asked with their ETag (and answered 304); OpenAI straight to its summary.
   p.asked.length = 0;
   p.at(p.now + 5 * 60_000);

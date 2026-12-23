@@ -73,7 +73,8 @@ function render(g: Graphics, ctx: Ctx): void {
     if (!bad.length) {
       // All good: a tick and the count, calm.
       const text = ctx.plural(all.length, ALL_UP);
-      const r = clamp(Math.round(Math.min(box.h * 0.32, box.w * 0.12)), 8, 80);
+      if (box.h >= box.w * 0.9) return tickOver(g, ctx, text);
+      const r = clamp(Math.round(Math.min(box.h * 0.32, box.w * 0.12)), 8, 200);
       const room = box.w - r * 2.6;
       const size = fitText(ctx, g, text, room, { size: Math.round(Math.min(box.h * 0.4, r * 1.3)), family: theme.fonts.sansBold });
       const cy = box.y + box.h / 2;
@@ -83,8 +84,9 @@ function render(g: Graphics, ctx: Ctx): void {
     }
     const head = counts(ctx, bad, d);
     if (box.w >= box.h * 4) return strip(g, ctx, bad, head, d);
+    if (box.h >= box.w * 0.8) return column(g, ctx, bad, head, d);
     // Something isn't: the counts big, then the services, one a line, as many as fit.
-    const headSize = clamp(Math.round(Math.min(box.h * 0.3, box.w / 7)), MIN_PX, 72);
+    const headSize = clamp(Math.round(Math.min(box.h * 0.3, box.w / 7)), MIN_PX, 160);
     const hfont = { size: headSize, family: theme.fonts.sansBold };
     let hs = headSize;
     let kept = fitPieces(g, ctx, head, box.w, hfont);
@@ -93,8 +95,10 @@ function render(g: Graphics, ctx: Ctx): void {
       kept = fitPieces(g, ctx, head, box.w, { ...hfont, size: hs });
     }
     drawPieces(g, ctx, kept, box.x, box.y + hs * 0.95, { ...hfont, size: hs }, c.ink);
-    const size = clamp(Math.round(Math.min(hs * 0.45, box.w / 16)), MIN_PX, 26);
-    const lh = lineHeight(ctx.locale, size);
+    // Few of them: bigger, and further apart, down to the end of the tile.
+    const each = (box.h - hs * 1.3) / bad.length;
+    const size = Math.max(clamp(Math.round(Math.min(hs * 0.45, box.w / 16)), MIN_PX, 26), Math.floor(Math.min(box.w / 15.5, each / 1.6)));
+    const lh = clamp(Math.floor(each * 0.95), lineHeight(ctx.locale, size), Math.round(size * 2.2));
     let y = box.y + hs * 1.25 + lh * 0.75;
     const rows = Math.max(0, Math.floor((box.y + box.h - y + lh * 0.75) / lh));
     const shownRows = bad.length > rows ? Math.max(0, rows - 1) : rows;
@@ -103,7 +107,7 @@ function render(g: Graphics, ctx: Ctx): void {
     for (const s of bad.slice(0, shownRows)) {
       dot(g, ctx, box.x + r, y - size * 0.33, r, s.state);
       const x = box.x + r * 2 + size * 0.5;
-      const right = fitPieces(g, ctx, rightPieces(ctx, s, d, ctx.now), (box.x + box.w - x) * 0.55, font);
+      const right = fitPieces(g, ctx, rightPieces(ctx, s, d, ctx.now), (box.x + box.w - x) * 0.6, font);
       const rw = right.length ? kit.measureTracked(g, right.map((p) => p.text).join(' · '), font) : 0;
       drawPieces(g, ctx, right, box.x + box.w - rw, y, font, c.ink);
       const nfont = { size, family: theme.fonts.sansBold, color: c.ink };
@@ -112,29 +116,91 @@ function render(g: Graphics, ctx: Ctx): void {
       y += lh;
     }
     if (bad.length > shownRows && rows > 0) {
-      const more = ctx.plural(bad.length - shownRows, { en: { other: '+{n} more' }, es: { other: '+{n} más' }, de: { other: '+{n} weitere' }, 'zh-Hans': { other: '还有 {n} 个' }, 'zh-Hant': { other: '還有 {n} 個' } });
+      const more = ctx.plural(bad.length - shownRows, MORE);
       kit.drawTracked(g, more, box.x + r * 2 + size * 0.5, y, { size: Math.max(MIN_PX, Math.round(size * 0.85)), family: theme.fonts.sans, color: c.inkDim });
     }
   });
 }
 
+/** All good in a square or a column: the tick over the words, in the middle. */
+export function tickOver(g: Graphics, ctx: Ctx, text: string, under: string[] = []): void {
+  const { box, kit, theme } = ctx;
+  const c = theme.colors;
+  const r = Math.round(Math.min(box.w * 0.26, box.h * 0.2));
+  const font = { family: theme.fonts.sansBold, color: c.ink, align: 'center' as const };
+  const size = fitText(ctx, g, text, box.w, { size: Math.round(r * 0.7), family: font.family });
+  const small = { size: Math.max(MIN_PX, Math.round(size * 0.6)), family: theme.fonts.sans, align: 'center' as const };
+  const lh = lineHeight(ctx.locale, small.size);
+  const room = Math.max(0, Math.floor((box.h - r * 2.3 - size * 1.6) / lh));
+  const lines = under.flatMap((u, i) => kit.wrapLines(g, u, box.w, Math.max(1, room), small).map((line) => ({ line, color: i === 0 ? c.inkDim : c.warn }))).slice(0, room);
+  const x = box.x + box.w / 2;
+  let y = box.y + (box.h - r * 2.3 - size * 1.4 - lines.length * lh) / 2 + r * 1.15;
+  tick(g, x, y, r, c.ok);
+  y += r * 1.15 + size * 1.1;
+  kit.drawTracked(g, text, x, y, { ...font, size });
+  y += size * 0.3;
+  for (const { line, color } of lines) kit.drawTracked(g, line, x, (y += lh), { ...small, color });
+}
+
+/** A square or a column: the counts one under another, then each service in two lines, as big as the width takes. */
+function column(g: Graphics, ctx: Ctx, bad: Service[], head: Piece[], d: UptimeData): void {
+  const { box, kit, theme } = ctx;
+  const c = theme.colors;
+  const hfont = { size: Math.max(MIN_PX, Math.round(Math.min(box.w / 4.5, (box.h * 0.36) / head.length))), family: theme.fonts.sansBold };
+  const hs = Math.min(...head.map((p) => fitText(ctx, g, p.text, box.w, hfont)));
+  head.forEach((p, i) => kit.drawTracked(g, p.text, box.x, box.y + hs * (0.95 + i * 1.2), { ...hfont, size: hs, color: p.color ?? c.ink }));
+  const top = box.y + hs * (head.length * 1.2 + 0.25);
+  const left = box.y + box.h - top;
+  const size = clamp(Math.floor(Math.min(box.w / 11, left / bad.length / 2.9)), MIN_PX + 2, hs);
+  const small = Math.max(MIN_PX, Math.round(size * 0.82));
+  const least = lineHeight(ctx.locale, size) + lineHeight(ctx.locale, small);
+  const fit = Math.max(1, Math.floor(left / least));
+  const rows = bad.length > fit ? Math.max(1, Math.floor((left - lineHeight(ctx.locale, small)) / least)) : bad.length;
+  const rowH = clamp(left / rows, least, size * 4);
+  const r = Math.max(3, Math.round(size * 0.28));
+  const x = box.x + r * 2 + size * 0.5;
+  const room = box.x + box.w - x;
+  bad.slice(0, rows).forEach((s, i) => {
+    const y = top + i * (bad.length > rows ? least : rowH) + size * 0.95;
+    dot(g, ctx, box.x + r, y - size * 0.33, r, s.state);
+    const font = { size, family: theme.fonts.sansBold, color: c.ink };
+    kit.drawTracked(g, kit.truncate(g, s.name, room, font), x, y, font);
+    const under = { size: small, family: theme.fonts.sans };
+    drawPieces(g, ctx, fitPieces(g, ctx, rightPieces(ctx, s, d, ctx.now), room, under), x, y + lineHeight(ctx.locale, small), under, c.ink);
+  });
+  if (bad.length > rows) kit.drawTracked(g, ctx.plural(bad.length - rows, MORE), x, top + rows * least + small * 0.95, { size: small, family: theme.fonts.sans, color: c.inkDim });
+}
+
+const MORE = { en: { other: '+{n} more' }, es: { other: '+{n} más' }, de: { other: '+{n} weitere' }, 'zh-Hans': { other: '还有 {n} 个' }, 'zh-Hant': { other: '還有 {n} 個' } };
+
 /** A long strip: the counts big on the left, the services in columns beside them. */
 function strip(g: Graphics, ctx: Ctx, bad: Service[], head: Piece[], d: UptimeData): void {
   const { box, kit, theme } = ctx;
   const c = theme.colors;
-  const hs = clamp(Math.round(box.h * 0.36), MIN_PX, 64);
+  let hs = Math.max(MIN_PX, Math.round(box.h * 0.36));
+  // Up to a third of the strip is for the counts, once they are big.
+  if (hs > 64) hs = Math.max(64, Math.min(...head.map((p) => fitText(ctx, g, p.text, box.w * 0.32, { size: hs, family: theme.fonts.sansBold }))));
   const hfont = { size: hs, family: theme.fonts.sansBold };
   // The counts one under another, as many as the height takes.
   const lines = Math.max(1, Math.floor(box.h / lineHeight(ctx.locale, hs)));
+  // Room for one line only: the counts side by side, as many as fit.
+  if (lines === 1) {
+    drawPieces(g, ctx, fitPieces(g, ctx, head, box.w, hfont), box.x, box.y + box.h / 2 + hs * 0.36, hfont, c.ink);
+    return;
+  }
   const shownHead = head.slice(0, lines);
   const headW = Math.max(...shownHead.map((p) => kit.measureTracked(g, p.text, hfont)));
   const top = box.y + (box.h - shownHead.length * lineHeight(ctx.locale, hs)) / 2;
   shownHead.forEach((p, i) => kit.drawTracked(g, p.text, box.x, top + (i + 0.78) * lineHeight(ctx.locale, hs), { ...hfont, color: p.color ?? c.ink }));
   const x0 = box.x + headW + hs;
-  const size = clamp(Math.round(box.h * 0.2), MIN_PX, 24);
+  // As big as they all fit in columns wide enough for a name and what is wrong with it.
+  const perColAt = (size: number) => Math.max(1, Math.floor(box.h / lineHeight(ctx.locale, size)));
+  const widthAt = (size: number) => (box.x + box.w - x0) / Math.max(1, Math.ceil(bad.length / perColAt(size)));
+  let size = Math.max(MIN_PX, Math.round(box.h * 0.2));
+  while (size > 24 && widthAt(size) < size * 18) size--;
   const lh = lineHeight(ctx.locale, size);
-  const perCol = Math.max(1, Math.floor(box.h / lh));
-  const colW = Math.max(220, Math.min(520, (box.x + box.w - x0) / Math.max(1, Math.ceil(bad.length / perCol))));
+  const perCol = perColAt(size);
+  const colW = Math.max(220, Math.min(Math.max(520, size * 26), widthAt(size)));
   const font = { size, family: theme.fonts.sans };
   const r = Math.max(3, Math.round(size * 0.28));
   const y0 = box.y + (box.h - Math.min(perCol, bad.length) * lh) / 2 + size * 0.95;
