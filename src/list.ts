@@ -117,8 +117,10 @@ function render(g: Graphics, ctx: Ctx): void {
       let plan = listLayout(box, last ? left : Math.ceil(left / (cols - c)), o, spec);
       // A column that isn't the last never says "+N more": it shows what fits, the next goes on.
       if (!last && plan.hidden) plan = listLayout(box, plan.rows.length, o, spec);
-      plan.rows.forEach((row, i) => drawRow(g, ctx, list[at + i]!, d, row, plan.textSize, plan.detailSize, plan.layout === 'detailed', ctx.now));
-      if (last) drawMore(g, ctx, plan, { indent: Math.round(plan.textSize * 1.1) });
+      // In a column the width decides: a name and how long it has been down side by side.
+      const k = Math.min(1, colW / 13.5 / plan.textSize);
+      plan.rows.forEach((row, i) => drawRow(g, ctx, list[at + i]!, d, row, Math.round(plan.textSize * k), Math.round(plan.detailSize * k), plan.layout === 'detailed', ctx.now));
+      if (last) drawMore(g, ctx, plan, { indent: Math.round(plan.textSize * k * 1.1) });
       at += plan.rows.length;
     }
   });

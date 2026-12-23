@@ -67,7 +67,7 @@ function render(g: Graphics, ctx: Ctx): void {
   const h = headline(ctx, s, d, ctx.now);
   const wide = box.w >= box.h * 2.2;
   clipped(g, box, () => {
-    const name = clamp(Math.round(Math.min(box.h * 0.12, box.w / 16)), MIN_PX, 26);
+    const name = clamp(Math.round(Math.min(box.h * 0.12, box.w / 16)), MIN_PX, 72);
     const nameFont = { size: name, family: theme.fonts.sansBold, color: c.inkDim };
     const facts1 = facts(ctx, s, d, ctx.now);
     if (wide) {
@@ -75,7 +75,7 @@ function render(g: Graphics, ctx: Ctx): void {
       const left: Box = { x: box.x, y: box.y, w: Math.round(box.w * 0.42), h: box.h };
       const right: Box = { x: box.x + Math.round(box.w * 0.46), y: box.y + Math.round(box.h * 0.12), w: Math.round(box.w * 0.54), h: Math.round(box.h * 0.62) };
       kit.drawTracked(g, kit.truncate(g, s.name, left.w, nameFont), left.x, left.y + name, nameFont);
-      const fsize = clamp(Math.round(box.h * 0.1), MIN_PX, 22);
+      const fsize = clamp(Math.round(box.h * 0.1), MIN_PX, 60);
       const ffont = { size: fsize, family: theme.fonts.sans };
       const factsH = lineHeight(ctx.locale, fsize);
       const bigBox = { y: left.y + name * 1.4, h: left.h - name * 1.4 - factsH * 1.3 };
@@ -84,10 +84,13 @@ function render(g: Graphics, ctx: Ctx): void {
       const under = h.small ? lineHeight(ctx.locale, 100) / 100 * 0.36 : 0;
       const bigSize = fitText(ctx, g, h.big, left.w, { size: Math.round(bigBox.h / (0.98 + under + 0.06)), family: theme.fonts.sansBold }, MIN_PX);
       kit.drawTracked(g, h.big, left.x, bigBox.y + bigSize * 0.95, { size: bigSize, family: theme.fonts.sansBold, color: h.bigColor });
-      const smallSize = clamp(Math.round(bigSize * 0.36), MIN_PX, 30);
-      if (h.small) {
+      const smallSize = clamp(Math.round(bigSize * 0.36), MIN_PX, 72);
+      const underY = bigBox.y + bigSize * 0.95 + lineHeight(ctx.locale, smallSize);
+      // In the smallest tiles there is no line left for it: it goes first among the facts.
+      if (h.small && underY > box.y + box.h - factsH) facts1.unshift({ text: h.small, color: h.smallColor });
+      else if (h.small) {
         const sfont = { size: smallSize, family: theme.fonts.sans, color: h.smallColor };
-        if (kit.measureTracked(g, h.small, sfont) <= left.w) kit.drawTracked(g, h.small, left.x, bigBox.y + bigSize * 0.95 + lineHeight(ctx.locale, smallSize), sfont);
+        if (kit.measureTracked(g, h.small, sfont) <= left.w) kit.drawTracked(g, h.small, left.x, underY, sfont);
       }
       spark(g, ctx, right, s.recent, d.limits);
       drawPieces(g, ctx, fitPieces(g, ctx, facts1, box.w, ffont), box.x, box.y + box.h - factsH * 0.3, ffont, c.inkDim);
@@ -98,13 +101,13 @@ function render(g: Graphics, ctx: Ctx): void {
     const bigSize = fitText(ctx, g, h.big, box.w, { size: Math.round(Math.min(box.h * 0.26, box.w * 0.3)), family: theme.fonts.sansBold }, MIN_PX);
     let y = box.y + name * 1.35 + bigSize * 0.95;
     kit.drawTracked(g, h.big, box.x, y, { size: bigSize, family: theme.fonts.sansBold, color: h.bigColor });
-    const smallSize = clamp(Math.round(bigSize * 0.34), MIN_PX, 24);
+    const smallSize = clamp(Math.round(bigSize * 0.34), MIN_PX, 60);
     if (h.small) {
       const sfont = { size: smallSize, family: theme.fonts.sans, color: h.smallColor };
       y += lineHeight(ctx.locale, smallSize) * 1.05;
       if (kit.measureTracked(g, h.small, sfont) <= box.w) kit.drawTracked(g, h.small, box.x, y, sfont);
     }
-    const fsize = clamp(Math.round(Math.min(box.h * 0.06, box.w / 20)), MIN_PX, 18);
+    const fsize = clamp(Math.round(Math.min(box.h * 0.06, box.w / 20)), MIN_PX, 40);
     const ffont = { size: fsize, family: theme.fonts.sans };
     const lh = lineHeight(ctx.locale, fsize);
     // As many fact lines as the height leaves after the line chart; each line whole pieces.

@@ -105,3 +105,15 @@ test('narrow tiles: a figure is never cut, in any language; lines lose whole pie
         }
   assert.deepEqual(cut, []);
 });
+
+test('summary: in a square or a column every count has its line, and each service says why under its name', () => {
+  for (const size of [{ w: 440, h: 400 }, { w: 430, h: 1200 }]) {
+    const r = renderWidget(summary, { sources: src(demo), size, now: NOW, locale: 'en' });
+    assert.equal(r.outside, 0);
+    for (const t of ['1 down', '1 slow', '1 certificate', 'Backups', 'Down 11 min', 'cert 9 d']) assert.ok(r.texts.includes(t), `${t} in ${JSON.stringify(r.texts)}`);
+  }
+  // The smallest tile has room for one line: the counts side by side.
+  assert.deepEqual(renderWidget(summary, { sources: src(demo), size: { w: 144, h: 22 }, now: NOW, locale: 'en' }).texts, ['1 down', ' · ', '1 slow']);
+  // All good: the tick over the words.
+  assert.equal(renderWidget(summary, { sources: src(allGood), size: { w: 430, h: 1200 }, now: NOW, locale: 'en' }).outside, 0);
+});

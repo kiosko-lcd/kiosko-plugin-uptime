@@ -10,7 +10,7 @@ import { L } from './i18n.ts';
 import { demoProviders } from './providers-demo.ts';
 import { IMPACT_WORD, PROVIDERS_SOURCE } from './providers-source.ts';
 import { IMPACT_RANK, type Impact, type Incident, type ProvidersData, type ProviderStatus } from './providers.ts';
-import { tick } from './summary.ts';
+import { tick, tickOver } from './summary.ts';
 import { say } from './words.ts';
 
 export const providersWidgetOptions = t.object({
@@ -165,14 +165,21 @@ function drawEntry(g: Graphics, ctx: Ctx, box: Box, e: Entry, unit: number): num
     kit.drawTracked(g, ' · ', x + nameW, base, { ...detailO, color: c.inkFaint });
     drawPieces(g, ctx, kept, x + nameW + sep, base, detailO, c.inkDim);
   }
+  const roomy = box.h >= box.w * 0.8;
+  const rest = pieces.filter((p) => !kept.includes(p));
   if (sinceText) kit.drawTracked(g, sinceText, box.x + box.w - sinceW, base, { ...detailO, color: c.inkDim });
   y += headH;
+  // In a column, what didn't fit next to the name has a line of its own.
+  if (roomy && rest.length) {
+    drawPieces(g, ctx, fitPieces(g, ctx, rest, box.x + box.w - x, detailO), x, y + detailO.size * 0.95, detailO, c.inkDim);
+    y += detailH;
+  }
   // What: up to two lines, whole words, when there is room for them.
   const title = titleOf(e, lang);
   const left = () => box.y + box.h - y;
   if (title && left() >= titleH * 0.9) {
     const below = e.components.length || e.update ? detailH : 0;
-    const n = left() >= titleH * 3 + below ? 3 : left() >= titleH * 2 + below ? 2 : 1;
+    const n = roomy && left() >= titleH * 5 + below ? 5 : left() >= titleH * 3 + below ? 3 : left() >= titleH * 2 + below ? 2 : 1;
     const lines = kit.wrapLines(g, title, box.w, n, { ...titleO, color: c.ink });
     for (const line of lines) {
       kit.drawTracked(g, kit.truncate(g, line, box.w, titleO), box.x, y + titleO.size * 0.95, { ...titleO, color: c.ink });
@@ -185,7 +192,7 @@ function drawEntry(g: Graphics, ctx: Ctx, box: Box, e: Entry, unit: number): num
     y += detailH;
   }
   // The last update, in the lines left (a page that doesn't answer: why).
-  const lines = Math.min(4, Math.floor(left() / detailH));
+  const lines = Math.min(roomy ? 7 : 4, Math.floor(left() / detailH));
   if (e.update && lines > 0) {
     for (const line of kit.wrapLines(g, e.update, box.w, lines, detailO)) {
       kit.drawTracked(g, line, box.x, y + detailO.size * 0.95, { ...detailO, color: c.inkDim });
@@ -211,7 +218,10 @@ function render(g: Graphics, ctx: Ctx): void {
     if (!entries.length) return allGood(g, ctx, followed, failing);
     const all = [...entries, ...failing];
     // Bigger the fewer there are, as long as the width allows.
-    const unit = clamp(Math.round(Math.min(box.h / (4 + 2.5 * Math.min(all.length, 3)), box.w / (all.length === 1 ? 15 : 18))), MIN_PX, 44);
+    const perWidth = all.length === 1 ? 15 : 18;
+    // A column has height for longer paragraphs: bigger words, on more lines.
+    const words = box.h >= box.w * 1.4 * Math.min(all.length, 3) * 0.6 ? 13 : perWidth;
+    const unit = clamp(Math.round(Math.min(box.h / (4 + 2.5 * Math.min(all.length, 3)), box.w / words)), MIN_PX, 44);
     const gap = Math.round(unit * 0.7);
     // A wide strip: the entries side by side.
     if (box.w >= box.h * 2.4 && box.w >= 560) {
@@ -279,7 +289,8 @@ function allGood(g: Graphics, ctx: Ctx, followed: ProviderStatus[], failing: Ent
   const head = say(L('All operational', 'Todo operativo', 'Alles in Betrieb', '全部正常', '全部正常'), lang);
   const names = followed.filter((p) => !p.error).map((p) => p.name).join(' · ');
   const down = failing.map((e) => e.provider.name).join(', ');
-  const r = clamp(Math.round(Math.min(box.h * 0.3, box.w * 0.12)), 8, 70);
+  if (box.h >= box.w * 0.9) return tickOver(g, ctx, head, [names, down ? `${say(NOT_ANSWERING, lang)}: ${down}` : ''].filter(Boolean));
+  const r = clamp(Math.round(Math.min(box.h * 0.3, box.w * 0.12)), 8, 200);
   const x = box.x + r * 2.6;
   const room = box.x + box.w - x;
   const size = fitText(ctx, g, head, room, { size: Math.round(Math.min(box.h * 0.3, r * 1.2)), family: theme.fonts.sansBold });
